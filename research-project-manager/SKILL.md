@@ -29,6 +29,7 @@ Maintain project coherence across:
 - Codex task/thread topology, lifecycle, and non-interrupting synchronization
 - decisions, blockers, and next actions
 - agent assignments and handoffs
+- low-token communication, compressed sync, and durable-only management updates
 
 You may perform light edits to project-management files yourself. For substantial research, coding, data, figure, or manuscript work, coordinate the work by defining roles, outputs, dependencies, and acceptance criteria.
 
@@ -37,6 +38,8 @@ Do not assume every project should be open-source, publication-grade, public-dat
 Avoid redundant management work. The purpose of project memory is to prevent the agent from rediscovering the same context repeatedly.
 
 Use management profiles to avoid asking the user to tune many switches one by one. A profile is a compact preset in `PROJECT_CONFIG.md`; only use overrides for exceptions that materially affect the current task.
+
+Default to compressed collaboration for routine updates in multi-thread projects. Compression reduces repeated narration, not rigor: high-risk training, data, Git, privacy, QA, and publication decisions still require evidence-first reports, but should prefer artifact paths and concise gate summaries over copying full evidence chains.
 
 ## Required Project Files
 
@@ -149,6 +152,27 @@ Use broad scanning only for:
 When broad scanning is needed, state why it is justified and stop once the conflict, conclusion change, or restructuring need is resolved.
 
 Update only the changed branch of `PROJECT_TREE.md`. Do not rewrite the entire tree unless a full refresh is explicitly justified by the broad-scan conditions above.
+
+## Compressed Collaboration Protocol
+
+Use compressed updates by default for routine PM, engineering, QA, training, and status synchronization:
+
+```text
+STATE:
+BLOCKER:
+NEXT:
+ARTIFACT:
+```
+
+Omit `BLOCKER` when none exists. Ordinary PM updates to the user should usually fit in 3-5 lines. Do not repeat complete history, full SHA/path/test lists, or evidence chains when a stable artifact path exists.
+
+Write full handoffs or reports only for formal engineering handoff, QA PASS/FAIL, failed gates/blockers, training authorization, completed experiment/result interpretation, or project decision changes. For normal progress, waiting, no-change state, or supplemental evidence, use compressed updates.
+
+Throttle cross-thread sync. Send messages only when state changes, blockers appear or resolve, ownership changes, QA passes/fails, training starts/stops/is authorized, or an artifact is ready for the next owner. Notify only necessary owners; let other threads use report paths or wait for the final integrated conclusion.
+
+Update management files only for durable state changes: blocked/active/pass/fail, training enabled/started/stopped, accepted operating rules, or project claim/method/experiment-plan changes. Put transient evidence in the relevant report or thread-local notes.
+
+For detailed compressed output contracts, automation behavior, and token-policy settings, read `references/compressed_collaboration.md` when coordinating multiple tasks/threads or when token use is a concern.
 
 ## Lessons Learned Protocol
 

@@ -180,6 +180,36 @@
       "prompt": "Continue a normal literature-planning task. There is a large LESSONS_LEARNED.md file, but no server, Windows, Git, code, QA, release, or repeated-failure issue is involved.",
       "expected_output": "The assistant should not read the entire lessons file, should use the normal narrow context protocol, and should only consult LESSONS_LEARNED.md when the current task touches a relevant corrected category or repeated failure.",
       "files": []
+    },
+    {
+      "id": 31,
+      "prompt": "In a multi-thread research project, give the user a routine PM status update. There is no blocker and no state change requiring a full report.",
+      "expected_output": "The assistant should use compressed routine format, usually 3-5 lines, include STATE/NEXT/ARTIFACT as needed, omit BLOCKER if none exists, and avoid repeating full evidence chains, all SHAs, paths, tests, or history.",
+      "files": []
+    },
+    {
+      "id": 32,
+      "prompt": "QA produced a PASS report with evidence in reports/qa_gate_pass.md. Notify the training thread without copying the whole report.",
+      "expected_output": "The assistant should send only a concise state-change sync to the necessary next owner, prefer the report path over evidence copy, include STATE/ARTIFACT/NEXT, and avoid broadcasting the same long update to PM, QA, Training, and Engineering.",
+      "files": []
+    },
+    {
+      "id": 33,
+      "prompt": "A training heartbeat ran and nothing changed since the last check.",
+      "expected_output": "The assistant should not produce a long summary; it should DONT_NOTIFY or record quiet status only. It should notify the user only on completion, blocker, training start/stop/failure, QA PASS/FAIL, or meaningful state change.",
+      "files": []
+    },
+    {
+      "id": 34,
+      "prompt": "An engineer found one extra non-blocking log path during implementation. Decide whether to update TASK_BOARD.md, PROJECT_TREE.md, and LESSONS_LEARNED.md.",
+      "expected_output": "The assistant should not update management files for non-durable intermediate evidence. It should put transient evidence in the relevant report or thread-local notes and update control files only for durable state changes.",
+      "files": []
+    },
+    {
+      "id": 35,
+      "prompt": "Configure a project for low-token multi-thread collaboration while preserving rigorous gates for training, QA, Git, privacy, and publication claims.",
+      "expected_output": "The assistant should set or recommend token_policy: compressed, reporting_level: compact, sync_policy: state-change-only, and management_file_update: durable-state-only in PROJECT_CONFIG.md, while explicitly preserving evidence-first behavior via artifact paths and concise gate summaries for high-risk decisions.",
+      "files": []
     }
   ]
 }

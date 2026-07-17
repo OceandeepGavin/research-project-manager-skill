@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0-beta.5 - 2026-07-17
+
+Add Compressed Collaboration / Low Token Mode.
+
+- Add `compressed_collaboration.md` for compact routine updates, state-change-only sync, and durable-only management file updates.
+- Add low-token project configuration fields for `token_policy`, `reporting_level`, `sync_policy`, and `management_file_update`.
+- Add specialist output contracts for training, QA, engineering, and PM coordination.
+- Add guidance for evidence pointers over evidence copies while preserving rigorous gates.
+- Add eval coverage for compressed PM updates, state-change sync, automation quiet status, and low-token configuration.
+
 ## 0.1.0-beta.4 - 2026-07-17
 
 Add the Lessons Learned Memory Protocol.

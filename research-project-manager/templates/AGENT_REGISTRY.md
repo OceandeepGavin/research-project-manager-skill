@@ -15,6 +15,8 @@ Last updated:
 - Model Engineer may submit `ENG_HANDOFF_CANDIDATE`, but may not self-declare engineering complete or ready for formal training.
 - QA `PARTIAL` or `FAIL` reopens the original engineering task with the same task ID; do not hide unmet acceptance criteria as follow-up cleanup.
 - Formal training requires `EXPERIMENT_ENABLED`, not merely local tests, QA pass, or server access.
+- Routine cross-thread updates should use compressed output contracts and artifact paths; full reports are reserved for handoff, QA PASS/FAIL, blockers, training authorization, completed experiments, or decision changes.
+- Do not broadcast the same long update to every role. Notify only the next necessary owner unless durable project state changed.
 - Every completed task should produce a report under `reports/`.
 - Escalate unclear scientific goals before implementation.
 
@@ -43,6 +45,21 @@ Last updated:
 | INTEGRATION_READY | Engineering Lead / PM | Training Engineer if server-facing | Config/docs/checkpoint compatibility and merge/deploy candidate |
 | SERVER_SMOKE_PASS | Training Engineer | PM / Engineering Lead | Clean checkout, approved commit SHA/tag, GPU/server smoke evidence |
 | EXPERIMENT_ENABLED | Project Manager | User/PI if high-cost run | All required gates passed and formal run plan approved |
+
+## Compressed Output Contracts
+
+Use these for routine updates. Full reports are still required for formal handoff, QA PASS/FAIL, failed gates, training authorization, completed experiments, result interpretation, or project decision changes.
+
+| Role | Routine Output Contract |
+| --- | --- |
+| Project Manager | `STATE / DECISION / NEXT / WHO` |
+| Engineering Lead | `SHA / CHANGED_FILES / PASS / BLOCKER / NEXT_OWNER` |
+| Model Engineer | `SHA / CHANGED_FILES / PASS / BLOCKER / NEXT_OWNER` |
+| QA | `PASS_or_FAIL / BLOCKER / EVIDENCE_PATH / NEXT_OWNER` |
+| Training Engineer | `STATE / RUN / GPU / STEP / LOSS / NEXT` |
+| Evaluation Scientist | `STATE / METRIC_OR_RESULT / BLOCKER / ARTIFACT / NEXT` |
+| Data Engineer | `STATE / DATASET_OR_SPLIT / BLOCKER / ARTIFACT / NEXT` |
+| Publication Lead | `STATE / SECTION_OR_FIGURE / BLOCKER / ARTIFACT / NEXT` |
 
 ## Active Assignments
 

@@ -102,6 +102,21 @@ Profile overrides:
 | Server operations | ask | no / ask / yes |
 | Release posture | undecided | private / internal-beta / public |
 | Context policy | minimal | minimal / broad-audit |
+| Token policy | compressed | compressed / standard / verbose |
+| Reporting level | compact | compact / standard / full |
+| Sync policy | state-change-only | state-change-only / milestone / verbose |
+| Management file update | durable-state-only | durable-state-only / standard / every-event |
+
+Low-token collaboration defaults:
+
+```text
+token_policy: compressed
+reporting_level: compact
+sync_policy: state-change-only
+management_file_update: durable-state-only
+```
+
+These settings reduce repeated narration, not rigor. High-risk training, data, Git, privacy, QA, and publication decisions still require evidence-first work, preferably through report paths and concise gate summaries.
 
 Documentation level:
 
