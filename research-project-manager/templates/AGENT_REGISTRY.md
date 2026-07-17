@@ -12,6 +12,9 @@ Last updated:
 - Do not archive active Codex tasks.
 - Do not send non-urgent management messages to active coding, training, testing, deployment, or validation tasks.
 - Treat task consolidation as functional consolidation, not history merge.
+- Model Engineer may submit `ENG_HANDOFF_CANDIDATE`, but may not self-declare engineering complete or ready for formal training.
+- QA `PARTIAL` or `FAIL` reopens the original engineering task with the same task ID; do not hide unmet acceptance criteria as follow-up cleanup.
+- Formal training requires `EXPERIMENT_ENABLED`, not merely local tests, QA pass, or server access.
 - Every completed task should produce a report under `reports/`.
 - Escalate unclear scientific goals before implementation.
 
@@ -21,13 +24,25 @@ Last updated:
 | --- | --- | --- | --- | --- |
 | Research Scientist | Novelty, literature, hypotheses, experiment design | Literature notes, design memo | Notes, protocols, reports |  |
 | Literature Scout | Paper search, related-work mapping, citation trails | Paper matrix, gap analysis | Literature notes, reports |  |
-| Engineering Lead | Architecture, integration, code review | Architecture plan, review report | Code plans, review docs |  |
+| Engineering Lead | Architecture, integration, code review, dataflow contracts | Architecture plan, review report, integration gate decision | Code plans, review docs | Owns engineering gate interpretation |
 | Data Engineer | Data inventory, preprocessing, QC | Data manifest, QC report | Data docs, preprocessing docs |  |
-| Model Engineer | Model code, metrics, inference | Implementation plan, model changes | Model files, metric files |  |
-| Training Engineer | GPU runs, configs, logs | Run plan, run summary | Configs, logs, reports |  |
+| Model Engineer | Model code, metrics, inference | Implementation plan, model changes, handoff candidate report | Model files, metric files | Can submit `ENG_HANDOFF_CANDIDATE`; cannot mark final completion |
+| Training Engineer | GPU runs, configs, logs | Run plan, server smoke report, run summary | Configs, logs, reports | Can mark `SERVER_SMOKE_PASS`; trains only approved SHA/tag |
 | Evaluation Scientist | Benchmarks, statistics, validity | Evaluation protocol, analysis report | Eval docs, result summaries |  |
 | Experiment Coordinator | Experiment matrix, ablations, run bookkeeping | Parallel work plan, run tracker | Experiment docs, reports |  |
 | Publication Lead | Manuscript, figures, journal fit | Outline, figure plan, submission checklist | Manuscript docs, figure docs |  |
+
+## Engineering Gate Ownership
+
+| Gate | Primary Owner | Reviewer/Approver | Evidence Required |
+| --- | --- | --- | --- |
+| ASSIGNED | Project Manager / Engineering Lead | User/PI if scope is unclear | Task scope, files, acceptance criteria |
+| IMPLEMENTING | Model Engineer / Integration Engineer | Engineering Lead | Work-in-progress report when needed |
+| ENG_HANDOFF_CANDIDATE | Model Engineer / Integration Engineer | QA | Candidate report with dataflow, config, tests, unresolved items |
+| QA_PASS | QA | Engineering Lead / PM | Independent QA evidence, not only self-authored tests |
+| INTEGRATION_READY | Engineering Lead / PM | Training Engineer if server-facing | Config/docs/checkpoint compatibility and merge/deploy candidate |
+| SERVER_SMOKE_PASS | Training Engineer | PM / Engineering Lead | Clean checkout, approved commit SHA/tag, GPU/server smoke evidence |
+| EXPERIMENT_ENABLED | Project Manager | User/PI if high-cost run | All required gates passed and formal run plan approved |
 
 ## Active Assignments
 

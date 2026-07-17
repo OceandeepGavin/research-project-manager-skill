@@ -4,9 +4,21 @@ Last updated:
 
 ## Active
 
-| ID | Task | Owner/Role | Thread ID | Files | Due/Target | Acceptance Criteria | Report |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| T001 |  |  |  |  |  |  |  |
+| ID | Task | Owner/Role | Thread ID | State/Gate | Files | Due/Target | Acceptance Criteria | Report |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T001 |  |  |  | ASSIGNED |  |  |  |  |
+
+## Engineering Delivery Gates
+
+Use for model, trainer, config, checkpoint, metric, export, debug, server, or experiment-enabling work.
+
+Allowed states:
+
+`ASSIGNED -> IMPLEMENTING -> ENG_HANDOFF_CANDIDATE -> QA_PASS -> INTEGRATION_READY -> SERVER_SMOKE_PASS -> EXPERIMENT_ENABLED`
+
+| Task ID | Current Gate | Gate Owner | QA Status | Formal Config Checked | Producer-To-Consumer Trace | Server Smoke | Experiment Enabled | Evidence Path | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|  | ASSIGNED |  | Not started | No | No | No | No |  |  |
 
 ## Codex Task Operations
 
@@ -22,9 +34,9 @@ Last updated:
 
 ## Queued
 
-| ID | Task | Owner/Role | Dependency | Priority | Notes |
-| --- | --- | --- | --- | --- | --- |
-| T002 |  |  |  |  |  |
+| ID | Task | Owner/Role | Dependency | Priority | Blocking Fix Or Enhancement | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| T002 |  |  |  |  |  |  |
 
 ## Blocked
 

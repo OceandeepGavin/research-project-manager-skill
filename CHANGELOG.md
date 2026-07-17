@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-beta.3 - 2026-07-17
+
+Add Engineering Delivery Gates for substantial research engineering work.
+
+- Add the engineering state machine from `ASSIGNED` through `EXPERIMENT_ENABLED`.
+- Add `engineering_delivery_gates.md` with producer-to-consumer, formal config path, checkpoint compatibility, optimizer/trainable parameter, config diff, stale wording, and consistency checks.
+- Update task, report, registry, project status, and project tree templates to track engineering gates and ownership.
+- Add eval coverage for incomplete handoffs, formal-path enablement, server smoke separation, and large engineering-task splitting.
+
 ## 0.1.0-beta.2 - 2026-07-17
 
 Update the public beta with management profiles.

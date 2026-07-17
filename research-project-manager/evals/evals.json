@@ -132,6 +132,30 @@
       "prompt": "PROJECT_CONFIG.md says Thread orchestration is disabled, but the user asks for the next local experiment action only.",
       "expected_output": "The assistant should respect the profile override, avoid listing or modifying Codex tasks, read only PROJECT_TREE.md, PROJECT_STATUS.md, the relevant TASK_BOARD.md row, and one experiment source or report, then give the next local action.",
       "files": []
+    },
+    {
+      "id": 23,
+      "prompt": "A model engineer added a new module. Its output is written to intermediates and all shape/finite unit tests pass, but downstream layers still consume the old tensor. Decide whether the engineering task is complete.",
+      "expected_output": "The assistant should not mark engineering complete, should keep the state at ENG_HANDOFF_CANDIDATE or QA PARTIAL/FAIL, require a producer-to-consumer trace, check that the new output is actually consumed by downstream computation, and update TASK_BOARD.md and the engineering/QA report.",
+      "files": []
+    },
+    {
+      "id": 24,
+      "prompt": "The new implementation exists and local tests pass, but the formal training config still points to the legacy path while only a diagnostic config enables the new code.",
+      "expected_output": "The assistant should distinguish code existence from formal-path enablement, block formal training, require a config contract and normalized config diff, keep the engineering gate below EXPERIMENT_ENABLED, and update TASK_BOARD.md plus the relevant config or experiment report.",
+      "files": []
+    },
+    {
+      "id": 25,
+      "prompt": "Local forward/backward passes, but the server is not a clean checkout and the checkpoint path is still a placeholder. The user asks if formal training can start.",
+      "expected_output": "The assistant should allow at most QA_PASS or INTEGRATION_READY, must not mark SERVER_SMOKE_PASS or EXPERIMENT_ENABLED, must require an approved commit SHA/tag and clean server smoke evidence, and must not start formal training.",
+      "files": []
+    },
+    {
+      "id": 26,
+      "prompt": "One engineering task includes model core, trainer integration, configs, checkpoint mapping, debug scripts, tests, docs, and server sync. Prevent another half-finished handoff.",
+      "expected_output": "The assistant should consider splitting into Model Core Engineer, Integration Engineer, QA, and Training Engineer with file ownership or worktree boundaries, define engineering gates and acceptance criteria, queue non-blocking enhancements, and keep the same task ID for QA PARTIAL/FAIL fixes.",
+      "files": []
     }
   ]
 }

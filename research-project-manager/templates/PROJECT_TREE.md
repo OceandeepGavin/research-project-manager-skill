@@ -45,7 +45,13 @@ Execution
 │  ├─ Data Pipeline: [unknown]
 │  ├─ Model Modules: [unknown]
 │  ├─ Training Loop: [unknown]
-│  └─ Metrics: [unknown]
+│  ├─ Metrics: [unknown]
+│  └─ Delivery Gates
+│     ├─ ENG_HANDOFF_CANDIDATE: [unknown]
+│     ├─ QA_PASS: [unknown]
+│     ├─ INTEGRATION_READY: [unknown]
+│     ├─ SERVER_SMOKE_PASS: [unknown]
+│     └─ EXPERIMENT_ENABLED: [unknown]
 ├─ Experiments
 │  ├─ Baselines: [unknown]
 │  ├─ Main Experiments: [unknown]

@@ -21,6 +21,7 @@ Maintain project coherence across:
 - code and engineering tasks
 - datasets and preprocessing
 - debugging, experiments, training runs, validation, and ablations
+- engineering delivery gates, QA boundaries, and experiment enablement status
 - result interpretation and claim support
 - figures and manuscript writing
 - submission and revision strategy
@@ -266,6 +267,34 @@ Before assigning work to any agent, define:
 - report path
 
 Keep file ownership clear. Multiple agents should not edit the same file at the same time. If two tasks touch the same file, sequence them or split the work into non-overlapping artifacts.
+
+## Engineering Delivery Gate Protocol
+
+Use explicit engineering states for model, trainer, config, checkpoint, test, or server-facing implementation work:
+
+`ASSIGNED -> IMPLEMENTING -> ENG_HANDOFF_CANDIDATE -> QA_PASS -> INTEGRATION_READY -> SERVER_SMOKE_PASS -> EXPERIMENT_ENABLED`
+
+Model Engineers may submit only `ENG_HANDOFF_CANDIDATE`; they must not declare engineering complete, formally usable, or ready for training. Project Manager may mark implementation complete only after independent QA passes and required integration gates are satisfied. Server/GPU smoke is a separate gate from local implementation and QA.
+
+For engineering candidate handoff, require evidence that the formal path works, not only that code exists:
+
+- producer-to-consumer trace for every new tensor, flag, module output, config path, or checkpoint mapping
+- proof that new outputs are consumed by downstream computation, not only written to debug or intermediates
+- at least one formal-config end-to-end forward/backward or equivalent pipeline smoke beyond local unit tests
+- legacy/default behavior and checkpoint compatibility check
+- trainable/frozen parameter and optimizer parameter-group check when relevant
+- normalized config diff for A/B experiments
+- scan for placeholders, TODO/FIXME markers, stale legacy wording, and do-not-train markers
+- consistency check across authoritative docs, configs, tests, and implementation
+- explicit unresolved items, Git diff or commit candidate, and reproducible evidence paths
+
+If QA returns `PARTIAL` or `FAIL`, reopen the original engineering task with the same task ID. Do not create a follow-up cleanup task to hide unmet acceptance criteria. Distinguish blocking fixes from next-phase enhancements; queue enhancements only after the current gate is satisfied.
+
+For large model changes, involve QA before or during implementation: Engineering Lead defines the tensor/dataflow contract, QA defines independent acceptance tests, and Model Engineer does not rely only on self-authored tests. QA should verify whether the new behavior is actually used, not merely present.
+
+If one engineering thread must handle model core, trainer, config, checkpoint mapping, debug/export, tests, docs, and server sync, consider splitting into Model Core Engineer, Integration Engineer, QA, and Training Engineer. Split only with clear file ownership or worktree/branch boundaries.
+
+Before starting formal training, require `EXPERIMENT_ENABLED`. `QA_PASS` or `INTEGRATION_READY` alone is not enough. For detailed gate definitions, handoff language, QA questions, and eval scenarios, read `references/engineering_delivery_gates.md` when managing substantial engineering implementation.
 
 ## Parallel Work Protocol
 

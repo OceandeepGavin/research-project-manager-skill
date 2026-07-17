@@ -6,7 +6,7 @@ It helps preserve project memory, structure project-control files, coordinate sp
 
 ## Beta
 
-Current beta version: `0.1.0-beta.2`
+Current beta version: `0.1.0-beta.3`
 
 This release is intended for beta testers. Expect the workflow, templates, and orchestration guidance to evolve based on real project use.
 
@@ -15,13 +15,13 @@ This release is intended for beta testers. Expect the workflow, templates, and o
 Install from GitHub after this repository is published:
 
 ```bash
-scripts/install-skill-from-github.py --repo OceandeepGavin/research-project-manager-skill --ref v0.1.0-beta.2 --path research-project-manager
+scripts/install-skill-from-github.py --repo OceandeepGavin/research-project-manager-skill --ref v0.1.0-beta.3 --path research-project-manager
 ```
 
 Or install from a GitHub URL:
 
 ```bash
-scripts/install-skill-from-github.py --url https://github.com/OceandeepGavin/research-project-manager-skill/tree/v0.1.0-beta.2/research-project-manager
+scripts/install-skill-from-github.py --url https://github.com/OceandeepGavin/research-project-manager-skill/tree/v0.1.0-beta.3/research-project-manager
 ```
 
 The skill will be available on the next Codex turn after installation.
@@ -38,7 +38,7 @@ The skill will be available on the next Codex turn after installation.
 
 This repository uses semantic versioning with prerelease beta tags:
 
-- `v0.1.0-beta.1`, `v0.1.0-beta.2`, ...
+- `v0.1.0-beta.1`, `v0.1.0-beta.2`, `v0.1.0-beta.3`, ...
 - `v0.1.0` once the beta stabilizes
 
 Keep the version in `research-project-manager/VERSION`, update `CHANGELOG.md`, commit, tag, and publish a GitHub Release for each beta.
