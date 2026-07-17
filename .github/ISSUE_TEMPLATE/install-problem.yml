@@ -1,0 +1,37 @@
+name: Install problem
+description: Report trouble installing or loading the skill.
+title: "[Install problem]: "
+labels: ["install"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Which version or tag were you trying to install?
+      placeholder: "v0.1.0-beta.1"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Install command
+      description: Paste the command you ran.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error output
+      description: Paste the relevant error message or describe what did not work.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Codex surface, or any relevant setup detail.
+      placeholder: "Windows 11, Codex desktop"
+    validations:
+      required: false

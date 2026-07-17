@@ -1,0 +1,52 @@
+name: Beta feedback
+description: Share feedback from using the research-project-manager skill.
+title: "[Beta feedback]: "
+labels: ["beta-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing the beta. Please share concrete examples when possible.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Which version or tag did you install?
+      placeholder: "v0.1.0-beta.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Feedback area
+      options:
+        - Triggering / invocation
+        - Project setup files
+        - Templates
+        - Multi-thread or multi-agent coordination
+        - Experiment / paper planning
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: What were you trying to do?
+      description: Describe the project context and the prompt or workflow you tried.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened?
+      description: What did the skill do well, poorly, or unexpectedly?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement
+      description: What would make the skill more useful or less noisy?
+    validations:
+      required: false

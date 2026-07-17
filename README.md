@@ -45,6 +45,8 @@ Keep the version in `research-project-manager/VERSION`, update `CHANGELOG.md`, c
 
 ## Beta Feedback
 
+Please open a GitHub issue using the `Beta feedback` or `Install problem` template.
+
 Useful beta feedback includes:
 
 - where the skill triggers too often or not often enough
