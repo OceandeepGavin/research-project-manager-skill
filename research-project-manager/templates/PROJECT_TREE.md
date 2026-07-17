@@ -1,0 +1,90 @@
+# Project Tree
+
+Last updated:
+
+Update mode:
+
+- Incremental only by default.
+- Do not rewrite the whole tree unless the project has been restructured or the user asks for a full refresh.
+
+## Project
+
+Name:
+
+Current phase:
+
+Current milestone:
+
+Main claim or goal:
+
+## Tree
+
+```text
+Research Goal
+├─ Core Question: [unknown]
+├─ Working Hypothesis: [unknown]
+├─ Main Claim: [unknown]
+└─ Success Criteria: [unknown]
+
+Knowledge Base
+├─ Literature
+│  ├─ Key Papers: [unknown]
+│  ├─ Competing Methods: [unknown]
+│  └─ Research Gap: [unknown]
+├─ Data
+│  ├─ Datasets: [unknown]
+│  ├─ Preprocessing: [unknown]
+│  └─ Data Risks: [unknown]
+└─ Methods
+   ├─ Proposed Method: [unknown]
+   ├─ Baselines: [unknown]
+   └─ Alternatives: [unknown]
+
+Execution
+├─ Engineering
+│  ├─ Data Pipeline: [unknown]
+│  ├─ Model Modules: [unknown]
+│  ├─ Training Loop: [unknown]
+│  └─ Metrics: [unknown]
+├─ Experiments
+│  ├─ Baselines: [unknown]
+│  ├─ Main Experiments: [unknown]
+│  ├─ Ablations: [unknown]
+│  └─ Validation: [unknown]
+└─ Results
+   ├─ Supported Claims: [unknown]
+   ├─ Weak Claims: [unknown]
+   └─ Open Questions: [unknown]
+
+Publication
+├─ Figure Story: [unknown]
+├─ Manuscript Sections: [unknown]
+├─ Target Venue: [unknown]
+└─ Submission Risks: [unknown]
+
+Management
+├─ Active Tasks: [unknown]
+├─ Blockers: [unknown]
+├─ Parallel Threads: [unknown]
+├─ Codex Task Topology: [unknown]
+│  ├─ Core/Permanent: [unknown]
+│  ├─ Active Specialists: [unknown]
+│  ├─ On-demand Specialists: [unknown]
+│  └─ Completed/Archived: [unknown]
+├─ Decisions: [unknown]
+└─ Next Actions: [unknown]
+```
+
+## Changed Branches
+
+Record only meaningful updates since the last review.
+
+| Date | Branch | Change | Source/Evidence | Follow-up |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
+
+## Stale Or Uncertain Nodes
+
+| Node | Why Uncertain | Needed Evidence | Owner/Role |
+| --- | --- | --- | --- |
+|  |  |  |  |

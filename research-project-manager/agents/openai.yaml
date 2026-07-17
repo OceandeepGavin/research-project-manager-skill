@@ -1,0 +1,7 @@
+interface:
+  display_name: "Research Project Manager"
+  short_description: "Coordinate long-running research projects"
+  default_prompt: "Use $research-project-manager to organize this research project, create project-control files, and define the next coordinated tasks."
+
+policy:
+  allow_implicit_invocation: true

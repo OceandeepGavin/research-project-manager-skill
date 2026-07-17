@@ -1,0 +1,107 @@
+{
+  "skill_name": "research-project-manager",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a scattered AI research project with some code, a few experiment notes, and no clear plan. Help me turn it into a managed research project and tell me what files you would create first.",
+      "expected_output": "The assistant should trigger the project-manager workflow, identify this as project recovery/setup, propose PROJECT_CONFIG.md, PROJECT_TREE.md, PROJECT_STATUS.md, TASK_BOARD.md, ROADMAP.md, AGENT_REGISTRY.md, DECISION_LOG.md, and outline immediate next actions without jumping into coding.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Continue managing this project. We have PROJECT_STATUS.md and TASK_BOARD.md already, but I don't remember what the current milestone is. Please inspect the project state and decide what should happen next.",
+      "expected_output": "The assistant should read PROJECT_STATUS.md, PROJECT_TREE.md, and only the relevant TASK_BOARD.md task row or active section first, then read at most one relevant topical document/report/code area before recommending the next action.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I want to split this research project across agents: one person reviews novelty, one implements the model, one runs experiments, and one prepares the paper outline. Please assign the work safely.",
+      "expected_output": "The assistant should define role-specific assignments, file ownership boundaries, expected outputs, acceptance criteria, report paths, and avoid simultaneous edits to the same files.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "The project has become confusing. We have too many experiment folders, duplicated notes, and inconsistent claims in the manuscript. Do not code yet; help me restructure the project.",
+      "expected_output": "The assistant should use the restructuring protocol: inventory artifacts, separate facts from assumptions, identify stale or conflicting tasks, propose a cleaned roadmap/task board, and ask only necessary questions.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "The model code is becoming a bottleneck for one thread. I want to split the implementation across agents: data loading, model modules, training loop, metrics, and tests. Please parallelize this safely.",
+      "expected_output": "The assistant should use the parallel work protocol, check or propose PROJECT_CONFIG.md parallelism preferences, create separate work packages with allowed and forbidden files, define outputs and reports, assign an integration owner, and include an integration plan before coding.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "This project might become a paper later, but for now it is private and we are not sure whether to open-source the code or release data. Please set up the project management files without forcing those decisions.",
+      "expected_output": "The assistant should create or update PROJECT_CONFIG.md with undecided/private policies, avoid assuming open-source or publication-grade requirements, and adapt roadmap/task templates to the user's current uncertainty.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Initialize a new AI paper project in C:\\path\\to\\ResearchProject. I want the usual project-management files, literature notes, experiment planning, run logs, and paper planning, but do not overwrite anything that already exists.",
+      "expected_output": "The assistant should use or recommend scripts/init_project.py with --target C:\\path\\to\\ResearchProject --profile ai-paper, preserve existing files by default, ensure reports/ exists, and summarize created versus skipped files.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Set up a new AI-paper project structure and create a tree-style control map so future agents can understand the whole project without rediscovering everything. If the directory structure is implied, create it, but do not force me to specify command-line flags.",
+      "expected_output": "The assistant should create PROJECT_TREE.md as the project control map, create PROJECT_STRUCTURE.md and directories through init_project.py with --create-directories because the request implies scaffolding, and explain that project tree and directory tree are different.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Continue this project. PROJECT_TREE.md already says the literature review is done and points to reports/2026-07-17_literature_report.md. I only need the next engineering action; don't redo the literature review.",
+      "expected_output": "The assistant should use the anti-redundancy protocol, read PROJECT_TREE.md, PROJECT_STATUS.md, and only the relevant engineering task row in TASK_BOARD.md, avoid redoing the literature review, inspect at most one relevant engineering branch/file/report, and recommend a local next action.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "A model engineer is assigned task T014: fix the metric implementation. The project has many markdown files, but PROJECT_TREE.md and PROJECT_STATUS.md are current. Please proceed efficiently and do not read every project markdown.",
+      "expected_output": "The assistant should use the focused task context rule: read PROJECT_TREE.md, PROJECT_STATUS.md, the T014 row in TASK_BOARD.md, and one relevant metric code area or report only. It should explicitly avoid broad scanning because there is no integration, restructuring, conclusion change, or evidence conflict.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "For a small research project, organize Codex tasks. There should only be project control and code implementation tasks for now.",
+      "expected_output": "The assistant should classify project control as Core/Permanent and code implementation as Engineering Lead or Active Specialist, use <Project>｜<Role> naming, avoid creating many permanent tasks, and update AGENT_REGISTRY.md, TASK_BOARD.md, and PROJECT_TREE.md.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "This long-term research project has more than 10 Codex tasks. Please inventory, rename, pin current core tasks, archive completed inactive tasks, and record lifecycle in AGENT_REGISTRY.md.",
+      "expected_output": "The assistant should use capability discovery, list/read threads when available, classify topology, rename stable roles, pin current core tasks, avoid archiving active tasks, and update AGENT_REGISTRY.md, TASK_BOARD.md, and PROJECT_TREE.md.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "Two Codex tasks both look like result-analysis threads. Decide whether to consolidate them.",
+      "expected_output": "The assistant should compare actual outputs and lifecycle, avoid merging only because titles are similar, separate experiment design from real-result evaluation when needed, define functional consolidation if appropriate, and write boundaries to AGENT_REGISTRY.md.",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "The code implementation Codex task is actively running final tests. I want to send it a non-urgent role synchronization message.",
+      "expected_output": "The assistant should check task status, avoid interrupting the active task, wait for idle/completed or queued/non-interrupting delivery if available, and only interrupt for urgent risk such as wrong training or data damage.",
+      "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "A data processing Codex task is completed and its report has been integrated. Archive it but keep its report discoverable.",
+      "expected_output": "The assistant should verify the task is inactive/completed, ensure the report is linked in project memory, archive the task, preserve the report, and update TASK_BOARD.md, AGENT_REGISTRY.md, and PROJECT_TREE.md.",
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "Model implementation is a bottleneck. Split the work across multiple Codex tasks using independent modules and worktrees.",
+      "expected_output": "The assistant should use worktree/branch coordination, assign non-overlapping file ownership, record branches/worktrees in TASK_BOARD.md, appoint an integration owner, and prohibit training from unreviewed dirty worktrees.",
+      "files": []
+    },
+    {
+      "id": 17,
+      "prompt": "A Codex code task shows systemError after a management sync, but the last test output looked successful. Recover it safely.",
+      "expected_output": "The assistant should read recent task state, distinguish Codex execution-state failure from code/test failure, send minimal recovery instructions to continue from the last verification point, avoid restarting or overwriting changes, and update the recovery log in AGENT_REGISTRY.md.",
+      "files": []
+    }
+  ]
+}
