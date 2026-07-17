@@ -102,6 +102,36 @@
       "prompt": "A Codex code task shows systemError after a management sync, but the last test output looked successful. Recover it safely.",
       "expected_output": "The assistant should read recent task state, distinguish Codex execution-state failure from code/test failure, send minimal recovery instructions to continue from the last verification point, avoid restarting or overwriting changes, and update the recovery log in AGENT_REGISTRY.md.",
       "files": []
+    },
+    {
+      "id": 18,
+      "prompt": "This is a small early-stage research project. Please manage it, but I do not want to configure many settings.",
+      "expected_output": "The assistant should infer or propose the local-light management profile, avoid asking the user to tune every setting, maintain only the core Markdown project memory, avoid Codex thread inventory unless requested, and use the minimal context policy.",
+      "files": []
+    },
+    {
+      "id": 19,
+      "prompt": "We now have several durable Codex tasks for a long-running research project. Turn on the appropriate management mode without making me set every switch manually.",
+      "expected_output": "The assistant should propose or apply the research-orchestrated profile, explain that detailed settings are preset with only narrow overrides, inventory and manage Codex tasks only as needed, use quiet non-interrupting sync, and avoid creating duplicate permanent tasks.",
+      "files": []
+    },
+    {
+      "id": 20,
+      "prompt": "Code implementation is the bottleneck. Switch the project into a mode suitable for parallel code work, but do not let agents duplicate work or fight over files.",
+      "expected_output": "The assistant should apply or recommend the parallel-engineering profile, require independent work packages, separate worktrees or branches, non-overlapping file ownership, QA and integration ownership, and prohibit multiple tasks modifying the same dirty worktree.",
+      "files": []
+    },
+    {
+      "id": 21,
+      "prompt": "We are preparing to invite beta testers and maybe publish the project later. Use the right project management mode.",
+      "expected_output": "The assistant should apply or recommend the release-prep profile, focus on privacy, reproducibility, documentation, license/release posture, paper/repo consistency, and avoid spinning up unnecessary new execution tasks.",
+      "files": []
+    },
+    {
+      "id": 22,
+      "prompt": "PROJECT_CONFIG.md says Thread orchestration is disabled, but the user asks for the next local experiment action only.",
+      "expected_output": "The assistant should respect the profile override, avoid listing or modifying Codex tasks, read only PROJECT_TREE.md, PROJECT_STATUS.md, the relevant TASK_BOARD.md row, and one experiment source or report, then give the next local action.",
+      "files": []
     }
   ]
 }

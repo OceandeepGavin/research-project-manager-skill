@@ -19,6 +19,36 @@ Subagent:
 
 Create new Codex tasks only when the user explicitly asks for a new task/thread or when a long-lived user-visible role is clearly required and approved.
 
+## Management Profiles
+
+Use one profile to select behavior. Do not ask the user to tune every underlying setting unless an exception matters now.
+
+| Profile | Default behavior | Token and redundancy guard |
+| --- | --- | --- |
+| `local-light` | Manage Markdown project memory only. Do not inventory or modify Codex tasks unless explicitly requested. | Read only `PROJECT_TREE.md`, `PROJECT_STATUS.md`, own `TASK_BOARD.md` row, and one relevant source. |
+| `research-orchestrated` | Manage durable task topology, names, pinning, lifecycle, ownership, and quiet sync. | Inventory threads only for orchestration requests; send minimal sync only when safe. |
+| `parallel-engineering` | Coordinate code work across branches/worktrees, file owners, QA, integration, and training commit handoff. | Split only independent work packages; avoid duplicate permanent tasks. |
+| `release-prep` | Coordinate beta, public release, submission, privacy, reproducibility, docs, and paper/repo consistency. | Prefer checklists and reports over creating new execution tasks. |
+
+If `PROJECT_CONFIG.md` has no profile:
+
+- infer `local-light` for small or unclear projects
+- suggest `research-orchestrated` when multiple durable Codex tasks already exist
+- suggest `parallel-engineering` when code implementation is the bottleneck
+- suggest `release-prep` for beta testing, public release, or submission
+
+Use `Profile Overrides` for narrow exceptions only:
+
+- `Thread orchestration: enabled / disabled / ask`
+- `Quiet sync: enabled / disabled`
+- `Allow new Codex tasks: explicit user request only`
+- `Allow archiving: completed inactive tasks only`
+- `Server operations: no / ask / yes`
+- `Release posture: private / internal-beta / public / undecided`
+- `Context policy: minimal / broad-audit`
+
+Never let a profile override the core safety rules: do not archive active tasks, do not interrupt active tasks for non-urgent management sync, and do not create permanent Codex tasks for small one-off questions.
+
 ## Thread Topology
 
 ### Core/Permanent

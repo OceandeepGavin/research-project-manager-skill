@@ -35,6 +35,8 @@ Do not assume every project should be open-source, publication-grade, public-dat
 
 Avoid redundant management work. The purpose of project memory is to prevent the agent from rediscovering the same context repeatedly.
 
+Use management profiles to avoid asking the user to tune many switches one by one. A profile is a compact preset in `PROJECT_CONFIG.md`; only use overrides for exceptions that materially affect the current task.
+
 ## Required Project Files
 
 For any managed project, ensure these files exist at the project root unless the user requests a different location:
@@ -148,6 +150,22 @@ Update only the changed branch of `PROJECT_TREE.md`. Do not rewrite the entire t
 ## Customization Protocol
 
 Before making strong assumptions about openness, documentation depth, publication goals, data sharing, or parallel execution, check `PROJECT_CONFIG.md` if it exists. If it does not exist and the choice matters, create it from the template or ask the smallest useful question.
+
+Prefer one management profile over many separate settings:
+
+- `local-light` - default for small or early projects. Maintain project Markdown only, use minimal context, do not manage Codex tasks/threads unless requested.
+- `research-orchestrated` - use for long-running research with multiple roles or Codex tasks. Enable task topology, registries, lifecycle rules, and quiet non-interrupting sync.
+- `parallel-engineering` - use when code implementation is the bottleneck. Emphasize worktrees/branches, file ownership, QA, and commit SHA handoff to training.
+- `release-prep` - use before beta test, public release, submission, or handoff. Emphasize privacy review, reproducibility, documentation, licensing, figures, and paper/repo consistency.
+
+If no profile is set, infer conservatively:
+
+- one small task or unclear scope: `local-light`
+- multiple durable Codex tasks or project-level orchestration request: suggest `research-orchestrated`
+- explicit parallel code implementation or bottleneck: suggest `parallel-engineering`
+- open-source, beta test, public release, or submission prep: suggest `release-prep`
+
+Do not ask the user to configure every underlying switch. State the inferred profile when it matters and proceed with safe defaults. Use `Profile Overrides` only for narrow exceptions such as server operations, release posture, or temporarily disabling thread orchestration.
 
 Respect user preferences such as:
 
@@ -418,6 +436,13 @@ Use Codex tasks/threads for long-lived, user-visible project roles. Use short-te
 When orchestrating Codex tasks/threads, first discover available capabilities. If tools such as `list_threads`, `read_thread`, `set_thread_title`, `set_thread_pinned`, `set_thread_archived`, `send_message_to_thread`, `wait_threads`, `handoff_thread`, or `create_thread` are available, use them according to the task. If not available, document the intended operation in project files and tell the user what should be done manually.
 
 Only call `create_thread` when the user explicitly asks to create a new task/thread. Do not create replacement tasks merely because a context is long. First consider narrowing responsibility, archiving completed work, handoff, or splitting into independent work packages.
+
+Respect the active management profile:
+
+- In `local-light`, do not inventory or modify Codex tasks unless the user explicitly asks for thread orchestration.
+- In `research-orchestrated`, manage topology and lifecycle, but keep sync quiet and minimal by default.
+- In `parallel-engineering`, require worktree/branch and file-ownership boundaries before parallel code work.
+- In `release-prep`, prioritize privacy, reproducibility, and publication/release readiness over creating new execution tasks.
 
 Use stable task topology:
 

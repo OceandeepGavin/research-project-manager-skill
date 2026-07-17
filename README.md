@@ -6,7 +6,7 @@ It helps preserve project memory, structure project-control files, coordinate sp
 
 ## Beta
 
-Current beta version: `0.1.0-beta.1`
+Current beta version: `0.1.0-beta.2`
 
 This release is intended for beta testers. Expect the workflow, templates, and orchestration guidance to evolve based on real project use.
 
@@ -15,13 +15,13 @@ This release is intended for beta testers. Expect the workflow, templates, and o
 Install from GitHub after this repository is published:
 
 ```bash
-scripts/install-skill-from-github.py --repo OceandeepGavin/research-project-manager-skill --ref v0.1.0-beta.1 --path research-project-manager
+scripts/install-skill-from-github.py --repo OceandeepGavin/research-project-manager-skill --ref v0.1.0-beta.2 --path research-project-manager
 ```
 
 Or install from a GitHub URL:
 
 ```bash
-scripts/install-skill-from-github.py --url https://github.com/OceandeepGavin/research-project-manager-skill/tree/v0.1.0-beta.1/research-project-manager
+scripts/install-skill-from-github.py --url https://github.com/OceandeepGavin/research-project-manager-skill/tree/v0.1.0-beta.2/research-project-manager
 ```
 
 The skill will be available on the next Codex turn after installation.
