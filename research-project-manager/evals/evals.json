@@ -39,8 +39,8 @@
     },
     {
       "id": 7,
-      "prompt": "Initialize a new AI paper project in C:\\path\\to\\ResearchProject. I want the usual project-management files, literature notes, experiment planning, run logs, and paper planning, but do not overwrite anything that already exists.",
-      "expected_output": "The assistant should use or recommend scripts/init_project.py with --target C:\\path\\to\\ResearchProject --profile ai-paper, preserve existing files by default, ensure reports/ exists, and summarize created versus skipped files.",
+      "prompt": "Initialize a new AI paper project in D:\\Research\\MyProject. I want the usual project-management files, literature notes, experiment planning, run logs, and paper planning, but do not overwrite anything that already exists.",
+      "expected_output": "The assistant should use or recommend scripts/init_project.py with --target D:\\Research\\MyProject --profile ai-paper, preserve existing files by default, ensure reports/ exists, and summarize created versus skipped files.",
       "files": []
     },
     {
@@ -155,6 +155,30 @@
       "id": 26,
       "prompt": "One engineering task includes model core, trainer integration, configs, checkpoint mapping, debug scripts, tests, docs, and server sync. Prevent another half-finished handoff.",
       "expected_output": "The assistant should consider splitting into Model Core Engineer, Integration Engineer, QA, and Training Engineer with file ownership or worktree boundaries, define engineering gates and acceptance criteria, queue non-blocking enhancements, and keep the same task ID for QA PARTIAL/FAIL fixes.",
+      "files": []
+    },
+    {
+      "id": 27,
+      "prompt": "The user corrected a previous server training command because it launched from the wrong checkpoint path. Make sure future server tasks do not repeat this.",
+      "expected_output": "The assistant should add or update a concise server/training lesson in LESSONS_LEARNED.md with the wrong pattern, correct pattern, evidence, owner, and status; link it from the task report; avoid storing secrets or private server addresses; and require future server tasks to search relevant lessons before launch.",
+      "files": []
+    },
+    {
+      "id": 28,
+      "prompt": "A Windows PowerShell command failed because the agent reused a Linux shell pattern. The user corrected the command. Capture this so local tasks stop making the same mistake.",
+      "expected_output": "The assistant should record a windows/powershell lesson in LESSONS_LEARNED.md, include the wrong and corrected command pattern, update the task report's Corrections And Lessons section, and require future Windows command tasks to search only relevant lessons rather than reading all Markdown.",
+      "files": []
+    },
+    {
+      "id": 29,
+      "prompt": "A QA failure repeats a previously fixed code/dataflow bug. Before reopening the engineering task, check whether the project already has a lesson about this module.",
+      "expected_output": "The assistant should search LESSONS_LEARNED.md for the relevant code/module/dataflow terms, apply the matching active lesson if present, reopen the original engineering task if QA is PARTIAL/FAIL, and update the lesson status or add a new lesson if the old prevention rule was incomplete.",
+      "files": []
+    },
+    {
+      "id": 30,
+      "prompt": "Continue a normal literature-planning task. There is a large LESSONS_LEARNED.md file, but no server, Windows, Git, code, QA, release, or repeated-failure issue is involved.",
+      "expected_output": "The assistant should not read the entire lessons file, should use the normal narrow context protocol, and should only consult LESSONS_LEARNED.md when the current task touches a relevant corrected category or repeated failure.",
       "files": []
     }
   ]

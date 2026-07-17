@@ -19,6 +19,7 @@ REQUIRED_FILES = [
     "ROADMAP.md",
     "AGENT_REGISTRY.md",
     "DECISION_LOG.md",
+    "LESSONS_LEARNED.md",
 ]
 
 PROFILE_FILES = {

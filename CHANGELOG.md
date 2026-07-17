@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0-beta.4 - 2026-07-17
+
+Add the Lessons Learned Memory Protocol.
+
+- Add `LESSONS_LEARNED.md` as a required project-memory file for compact corrections.
+- Update project initialization to include lessons learned even in the minimal profile.
+- Add guidance for category-scoped lesson retrieval across server/training, Windows/PowerShell, Git, code/dataflow, QA, and release/privacy tasks.
+- Add task-report and project-tree hooks for corrections and lessons.
+- Add eval coverage for server command corrections, Windows command lessons, QA/code lessons, and avoiding unnecessary full lessons reads.
+
 ## 0.1.0-beta.3 - 2026-07-17
 
 Add Engineering Delivery Gates for substantial research engineering work.

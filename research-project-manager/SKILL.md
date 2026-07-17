@@ -1,6 +1,6 @@
 ---
 name: research-project-manager
-description: Use this skill to manage long-running scientific or AI research projects across the full research lifecycle: idea formation, research question framing, literature search, hypothesis design, dataset planning, code implementation, debugging, training runs, validation, ablations, result interpretation, figure planning, manuscript organization, paper writing, submission, and revision. Trigger it whenever the user asks to start, resume, organize, audit, restructure, delegate, track, parallelize, scaffold, publish, or coordinate Codex tasks/threads for a research project, especially when the work involves multiple agents, multiple Codex threads, experiments, datasets, code, figures, manuscripts, project trees, directory structures, or unclear project state. This skill should also be used when a research project feels scattered and needs configurable project policies, a project control tree, a status file, roadmap, task board, agent registry with thread IDs, handoff reports, experiment logs, literature notes, paper plans, or decision logs before more coding or writing happens.
+description: Use this skill to manage long-running scientific or AI research projects across the full research lifecycle: idea formation, research question framing, literature search, hypothesis design, dataset planning, code implementation, debugging, training runs, validation, ablations, result interpretation, figure planning, manuscript organization, paper writing, submission, and revision. Trigger it whenever the user asks to start, resume, organize, audit, restructure, delegate, track, parallelize, scaffold, publish, or coordinate Codex tasks/threads for a research project, especially when the work involves multiple agents, multiple Codex threads, experiments, datasets, code, figures, manuscripts, project trees, directory structures, or unclear project state. This skill should also be used when a research project feels scattered and needs configurable project policies, a project control tree, a status file, roadmap, task board, agent registry with thread IDs, handoff reports, experiment logs, literature notes, paper plans, correction logs, lessons learned, or decision logs before more coding or writing happens.
 ---
 
 # Research Project Manager
@@ -49,6 +49,7 @@ For any managed project, ensure these files exist at the project root unless the
 - `AGENT_REGISTRY.md` - agent roles, ownership boundaries, and handoff rules
 - `DECISION_LOG.md` - important scientific, engineering, and publication decisions
 - `PROJECT_CONFIG.md` - user preferences, openness policy, documentation level, parallelism policy, and project constraints
+- `LESSONS_LEARNED.md` - corrected mistakes, operational rules, and project-specific commands that should not be rediscovered
 
 Use optional lifecycle files when relevant:
 
@@ -131,9 +132,10 @@ For normal specialized tasks, use narrow context:
 1. Read `PROJECT_TREE.md`.
 2. Read `PROJECT_STATUS.md`.
 3. Read only the relevant task row in `TASK_BOARD.md`; if the task ID is unknown, inspect only the active/queued task section enough to identify it.
-4. Read exactly one relevant evidence source by default: one topical project document, one target code area, or one corresponding report.
+4. Search `LESSONS_LEARNED.md` only for the relevant category when the task touches a corrected area such as server operations, Windows commands, Git, environment setup, data paths, known code pitfalls, training launch, or QA failures.
+5. Read exactly one relevant evidence source by default: one topical project document, one target code area, or one corresponding report.
 
-Do not read all Markdown files for every task. Do not repeatedly regenerate unchanged management files. Do not produce a full project audit when the user asked for a local next action. Do not re-run literature, code, or experiment reviews unless new evidence, a stale marker, or user request justifies it.
+Do not read all Markdown files for every task. Do not read the entire lessons file unless the task is a retrospective or repeated-failure audit. Do not repeatedly regenerate unchanged management files. Do not produce a full project audit when the user asked for a local next action. Do not re-run literature, code, or experiment reviews unless new evidence, a stale marker, user correction, or user request justifies it.
 
 Use broad scanning only for:
 
@@ -147,6 +149,28 @@ Use broad scanning only for:
 When broad scanning is needed, state why it is justified and stop once the conflict, conclusion change, or restructuring need is resolved.
 
 Update only the changed branch of `PROJECT_TREE.md`. Do not rewrite the entire tree unless a full refresh is explicitly justified by the broad-scan conditions above.
+
+## Lessons Learned Protocol
+
+Use `LESSONS_LEARNED.md` to prevent repeated mistakes across long-running projects. A lesson is a compact correction that changes future behavior, not a full transcript.
+
+Create or update a lesson when:
+
+- the user corrects an agent's server command, Windows/PowerShell/Git usage, path assumption, environment activation, training launch, data handling, code behavior, or QA interpretation
+- a task fails because an earlier known issue was repeated
+- a bug is fixed and the prevention rule is reusable
+- a server or experiment operation reveals a command pattern that must be followed next time
+
+Each lesson should record: category, trigger, wrong pattern to avoid, correct pattern to use, evidence/source, owner, status, and review date. Keep lessons project-specific unless they are safe and general. Do not store secrets, passwords, private server addresses, patient identifiers, or sensitive raw data in lessons.
+
+Before risky or repeat-prone work, consult only relevant lessons:
+
+- server/training task: search `LESSONS_LEARNED.md` for `server`, `training`, `ssh`, `gpu`, `checkpoint`, and environment terms
+- Windows/local command task: search for `windows`, `powershell`, `path`, `conda`, `git`, and shell terms
+- code/debug task: search for the module, error class, tensor/dataflow, config, or QA gate terms
+- release/public task: search for `release`, `privacy`, `public`, `version`, and sensitive-path terms
+
+When a correction is applied, update the lesson status or add a new concise lesson, then link it from the task report or changed branch in `PROJECT_TREE.md`. If a lesson is stale or contradicted by new evidence, mark it stale instead of silently following it.
 
 ## Customization Protocol
 

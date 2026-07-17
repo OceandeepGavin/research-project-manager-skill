@@ -37,6 +37,22 @@ State/Gate:
 
 - 
 
+## Corrections And Lessons
+
+Use when the user corrected an operation, a repeated mistake was found, or a reusable prevention rule emerged.
+
+Correction received:
+
+- 
+
+Lesson added or updated in `LESSONS_LEARNED.md`:
+
+- 
+
+Relevant lesson IDs checked before this task:
+
+- 
+
 ## Engineering Gate Evidence
 
 Use for implementation tasks that affect model, trainer, config, checkpoint, metric, export, debug, server, or formal experiments.
