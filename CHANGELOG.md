@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-beta.7 - 2026-07-21
+
+adjust git storage for better installation
+
+## 0.1.0-beta.6 - 2026-07-21
+
+Fit `research-agent-memory` skill
+
 ## 0.1.0-beta.5 - 2026-07-17
 
 Add Compressed Collaboration / Low Token Mode.
