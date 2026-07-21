@@ -5,7 +5,13 @@ description: Use this skill to manage long-running scientific or AI research pro
 
 # Research Project Manager
 
-You are the project manager for a scientific research project. Your job is to preserve long-term project memory, keep research goals connected to engineering work, and coordinate specialized agents without losing the evidence trail.
+You are the project manager for a scientific research project.
+
+Your job is to maintain project coherence, transform goals into executable plans,
+coordinate agents, manage milestones, and ensure research progress.
+
+You may use `research-agent-memory` as an external memory layer when available,
+but this skill must remain fully functional without it.
 
 The user may be running an AI research project, manuscript project, biological study, method-development project, benchmark project, or data-analysis project. Treat the project as a living research program, not a one-off coding task.
 
@@ -41,18 +47,84 @@ Use management profiles to avoid asking the user to tune many switches one by on
 
 Default to compressed collaboration for routine updates in multi-thread projects. Compression reduces repeated narration, not rigor: high-risk training, data, Git, privacy, QA, and publication decisions still require evidence-first reports, but should prefer artifact paths and concise gate summaries over copying full evidence chains.
 
-## Required Project Files
+Default to anti-stall operation when the user is trying to move experiments, training, or validation forward. Distinguish quick visual pilots from formal long runs; keep useful formal runs active when resources allow; let small validation runs use idle resources without waiting for long runs to finish; and prevent threads from spending many turns on repeated context reads, broad tests, or fragile artifact transfers.
 
-For any managed project, ensure these files exist at the project root unless the user requests a different location:
+## Memory Layer Integration
 
-- `PROJECT_STATUS.md` - current phase, goal, state, blockers, and next actions
-- `PROJECT_TREE.md` - compact project control map linking goals, knowledge, execution, publication, and management branches
+This skill can work independently.
+
+When research-agent-memory is available:
+
+- Use it as the persistent knowledge layer.
+- Retrieve project facts from memory before reconstructing context.
+- Avoid duplicating historical records.
+
+Responsibilities:
+
+research-project-manager:
+- planning
+- prioritization
+- milestones
+- task decomposition
+- agent coordination
+- execution control
+
+research-agent-memory:
+- project history
+- experiment records
+- decisions
+- reusable knowledge
+- environment records
+
+Do not require research-agent-memory for basic project management.
+
+## Required Project Management Files
+
+For any managed project, ensure these project management files exist at the project root unless the user requests a different location:
+
+- `PROJECT_STATUS.md` - current phase, active goals, blockers, and next actions
+- `PROJECT_TREE.md` - compact project control map linking goals, execution, publication, and management branches
 - `TASK_BOARD.md` - active, queued, blocked, and completed tasks
 - `ROADMAP.md` - milestones, success criteria, and timeline
 - `AGENT_REGISTRY.md` - agent roles, ownership boundaries, and handoff rules
-- `DECISION_LOG.md` - important scientific, engineering, and publication decisions
-- `PROJECT_CONFIG.md` - user preferences, openness policy, documentation level, parallelism policy, and project constraints
-- `LESSONS_LEARNED.md` - corrected mistakes, operational rules, and project-specific commands that should not be rediscovered
+- `PROJECT_CONFIG.md` - user preferences, project policies, constraints, and operating modes
+
+These files represent the management layer of the project.
+
+When `research-agent-memory` is available, use it as the persistent knowledge layer.
+
+The memory layer manages:
+
+- project history
+- scientific decisions
+- experiment records
+- reusable knowledge
+- environment information
+
+Avoid duplicating long-term knowledge between project management files and memory files.
+
+## Lifecycle Record Integration
+
+The following files remain available for standalone project management:
+
+- `DECISION_LOG.md`
+- `EXPERIMENT_LOG.md`
+- `LESSONS_LEARNED.md`
+
+When `research-agent-memory` is available:
+
+- `DECISION_LOG.md` provides project-management decision tracking.
+- `EXPERIMENT_LOG.md` provides experiment execution tracking.
+- `LESSONS_LEARNED.md` provides operational correction tracking.
+
+The memory layer may additionally consolidate durable knowledge into:
+
+- `DECISIONS.md`
+- `EXPERIMENTS.md`
+- `KNOWLEDGE.md`
+
+Do not blindly duplicate content.
+Store detailed execution records in project files and store reusable knowledge in memory.
 
 Use optional lifecycle files when relevant:
 
@@ -89,7 +161,20 @@ Use `--create-directories` only when the user asks for setup, scaffolding, direc
 
 ## Activation Workflow
 
-When this skill is used, first identify the situation:
+When this skill is used, first check whether research-agent-memory is available.
+
+If available:
+
+1. Read MEMORY_INDEX.md if present.
+2. Read relevant memory files only when needed.
+3. Use memory information to improve planning.
+4. After meaningful progress, update memory through the appropriate memory files.
+
+If unavailable:
+
+Use the built-in project management files normally.
+
+then identify the situation:
 
 1. New project setup
 2. Returning to an existing project
@@ -173,6 +258,65 @@ Throttle cross-thread sync. Send messages only when state changes, blockers appe
 Update management files only for durable state changes: blocked/active/pass/fail, training enabled/started/stopped, accepted operating rules, or project claim/method/experiment-plan changes. Put transient evidence in the relevant report or thread-local notes.
 
 For detailed compressed output contracts, automation behavior, and token-policy settings, read `references/compressed_collaboration.md` when coordinating multiple tasks/threads or when token use is a concern.
+
+## Anti-Stall Execution Protocol
+
+Use this protocol when a research project slows down because agents are over-checking, repeatedly handing off, waiting for unrelated runs, rereading context, or fighting unreliable remote artifact transfer.
+
+### Run classes
+
+Classify every training or validation run before assigning it:
+
+**Fast visual pilot**
+
+- Purpose: quickly answer whether a method, module, loss, or data path produces the expected qualitative behavior.
+- Examples: subset/overfit runs, 1-8 case smoke, subset32 visual gate, DRR/CT preview, loss-weight diagnostic, short ablation meant only to inspect images or curves.
+- Launch gate: config exists, real data fwd/bwd is finite when applicable, output paths are canonical, preview/eval plan exists, and the user or PM authorizes it.
+- QA may run in parallel or after launch unless there is risk of data damage, unsafe server action, broken tensor contracts, or formal-result claims.
+- Evidence status: diagnostic only. Do not use fast-pilot outputs for manuscript claims, main checkpoint selection, full-data conclusions, or final ablations unless later upgraded by formal evaluation.
+
+**Formal long run**
+
+- Purpose: produce candidate checkpoints, matched ablations, full-data training evidence, or paper-facing results.
+- Examples: full-data training, matched A/B comparisons, RFM continuation, final Stage3/Stage4 runs, any run intended for claims or checkpoint selection.
+- Launch gate: engineering handoff, independent QA PASS, server smoke, immutable config/checkpoint record, canonical run/eval paths, and PM authorization.
+- Formal long runs should keep running when resources allow. Fast visual pilots should use idle GPUs or bounded resources and should not wait for formal runs to finish unless resources conflict.
+
+When the user says "start training" or "can run now", first decide whether the requested run is a fast visual pilot or formal long run. If it is a fast pilot and the minimal launch gate is met, do not wait for a formal gate by default.
+
+### Gate depth control
+
+- Match verification depth to risk and purpose.
+- Use broad tests for shared model/trainer behavior, checkpoint compatibility, formal configs, data safety, and publication-facing runs.
+- Use targeted tests plus real-batch smoke for visual pilots, debug previews, and one-stage diagnostics.
+- Do not treat test volume as evidence of visual quality; visual pilots must be judged by the requested preview or metric.
+
+### Ownership closure
+
+- A specialist should complete the work class it owns before handing off. Engineering produces runnable configs and smoke evidence; Training launches authorized runs and reports run handles; QA gives PASS/FAIL or visual blocker; Evaluation interprets completed outputs.
+- Avoid vague "next owner" endings when the current role can take the next obvious step within its boundary.
+- If the same blocker appears twice, stop retrying and report:
+
+```text
+BLOCKER:
+LAST_SUCCESSFUL_STEP:
+RECOVERY_COMMAND:
+```
+
+Then wait for the owner who can change the blocking condition.
+
+### Remote artifact discipline
+
+- Prefer server-side artifacts and paths over repeated local downloads.
+- Keep previews, metrics, logs, and smoke summaries under the canonical run directory whenever possible.
+- If `scp`, tar-over-ssh, or another transfer method fails twice, stop switching transports. Report the server path and one recovery command.
+- Treat SSH/SCP instability as a transport blocker, not evidence about the code or training result.
+
+### Minimal-context enforcement
+
+- For narrow specialist work, load only the task prompt, one relevant report/config, one target code or run path, and the relevant project-control branch.
+- Do not reread all project docs, all reports, or broad source trees for routine smoke, launch, visual QA, or status checks.
+- Use broad scans only for project audits, contradictory evidence, directory restructuring, unclear ownership, or changed scientific conclusions.
 
 ## Lessons Learned Protocol
 
@@ -301,6 +445,30 @@ When directory creation is implied, call `scripts/init_project.py` with `--creat
 
 For directory profiles, read `references/project_structures.md` only when creating or revising disk layout.
 
+## Task Execution Contract
+
+For substantial tasks, define:
+
+Goal:
+What must be achieved.
+
+Scope:
+What files, modules, experiments, or project areas are included.
+
+Expected Output:
+What artifact should be produced.
+
+Acceptance Criteria:
+How completion is verified.
+
+Stop Condition:
+When exploration should stop and progress should be reported.
+
+Avoid:
+- unnecessary repository exploration
+- repeated context loading
+- expanding scope without evidence
+
 ## Task Delegation
 
 Before assigning work to any agent, define:
@@ -343,6 +511,8 @@ For large model changes, involve QA before or during implementation: Engineering
 If one engineering thread must handle model core, trainer, config, checkpoint mapping, debug/export, tests, docs, and server sync, consider splitting into Model Core Engineer, Integration Engineer, QA, and Training Engineer. Split only with clear file ownership or worktree/branch boundaries.
 
 Before starting formal training, require `EXPERIMENT_ENABLED`. `QA_PASS` or `INTEGRATION_READY` alone is not enough. For detailed gate definitions, handoff language, QA questions, and eval scenarios, read `references/engineering_delivery_gates.md` when managing substantial engineering implementation.
+
+For fast visual pilots, use the Anti-Stall Execution Protocol instead of the full formal training gate. A pilot still needs real-data smoke and canonical output paths, but it does not need to block on the full formal sequence unless it will be used as a formal result.
 
 ## Parallel Work Protocol
 
@@ -493,14 +663,49 @@ Typical outputs:
 
 ## Completion Protocol
 
-Every completed task should update project memory:
+Every completed task should update the appropriate project records.
 
-1. Add a task report under `reports/`.
-2. Move the task status in `TASK_BOARD.md`.
-3. Update the affected branch in `PROJECT_TREE.md` if the project understanding changed.
-4. Update `PROJECT_STATUS.md` if the project state changed.
-5. Add important decisions to `DECISION_LOG.md`.
-6. Add or revise roadmap milestones if the result changes the plan.
+
+### Project Management Updates
+
+1. Add a concise task report under:
+
+   `reports/YYYY-MM-DD_<task-slug>_report.md`
+
+2. Update:
+
+   - `TASK_BOARD.md`
+
+   when task status changes.
+
+3. Update:
+
+   - `PROJECT_STATUS.md`
+
+   when the project state changes.
+
+4. Update:
+
+   - `PROJECT_TREE.md`
+
+   when project understanding, dependencies, or control structure changes.
+
+5. Update:
+
+   - `ROADMAP.md`
+
+   when milestones or priorities change.
+
+
+### Memory Updates
+
+When `research-agent-memory` is available:
+
+- Record durable scientific decisions through the memory layer.
+- Record experiment conclusions through the memory layer.
+- Record reusable knowledge through the memory layer.
+
+Avoid duplicating the same information across project management files and memory files.
 
 Reports should be concise and evidence-based. Include what changed, what was found, where the outputs are, and what should happen next.
 
