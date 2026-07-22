@@ -1,6 +1,12 @@
 ---
 name: research-project-manager
-description: Use this skill to manage long-running scientific or AI research projects across the full research lifecycle: idea formation, research question framing, literature search, hypothesis design, dataset planning, code implementation, debugging, training runs, validation, ablations, result interpretation, figure planning, manuscript organization, paper writing, submission, and revision. Trigger it whenever the user asks to start, resume, organize, audit, restructure, delegate, track, parallelize, scaffold, publish, or coordinate Codex tasks/threads for a research project, especially when the work involves multiple agents, multiple Codex threads, experiments, datasets, code, figures, manuscripts, project trees, directory structures, or unclear project state. This skill should also be used when a research project feels scattered and needs configurable project policies, a project control tree, a status file, roadmap, task board, agent registry with thread IDs, handoff reports, experiment logs, literature notes, paper plans, correction logs, lessons learned, or decision logs before more coding or writing happens.
+description: >
+  Manage long-running scientific or AI research projects across idea formation,
+  literature search, project planning, code implementation, experiments,
+  validation, figures, manuscript work, release preparation, and revision.
+  Use when a research project needs project memory, task/thread coordination,
+  project-control files, experiment logs, agent registries, lessons learned,
+  engineering gates, compressed collaboration, or decision tracking.
 ---
 
 # Research Project Manager

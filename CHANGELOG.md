@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-beta.8 - 2026-07-22
+
+Fix Skills CLI install compatibility.
+
+- Convert `SKILL.md` frontmatter description to a folded YAML block so `npx skills add` can discover the root skill.
+- Update README install instructions to use `npx skills add OceandeepGavin/research-project-manager-skill -g -y`.
+- Align `VERSION` with the latest beta release line.
+
 ## 0.1.0-beta.7 - 2026-07-21
 
 adjust git storage for better installation
