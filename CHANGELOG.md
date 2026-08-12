@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.0 - 2026-08-12
+
+First stable public release.
+
+- Add layered `management/` plus `memory/` coordination guidance for projects that also use `research-agent-memory`.
+- Add `PROJECT_NAVIGATION.md` as a low-cost routing entry point for large layered projects.
+- Add Current Override / Current Board precedence rules so stale historical rows do not override current truth.
+- Add durable-state mapping between memory files and management files.
+- Add anti-stall execution guidance for fast visual pilots versus formal long runs.
+- Update initialization support for management directories and navigation files.
+- Add eval coverage for layered startup order, current-board precedence, formal training verdict sync, durable reports, and management-directory initialization.
+
 ## 0.1.0-beta.8 - 2026-07-22
 
 Fix Skills CLI install compatibility.

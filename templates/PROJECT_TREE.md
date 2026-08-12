@@ -5,6 +5,8 @@ Last updated:
 Update mode:
 
 - Incremental only by default.
+- If a memory layer exists, use `memory/STATE.md` and `memory/TASKS.md` for current truth before editing this tree.
+- Do not let historical task rows override a top `Current Board` or `Current Override` section.
 - Do not rewrite the whole tree unless the project has been restructured or the user asks for a full refresh.
 
 ## Project
@@ -71,6 +73,10 @@ Publication
 Management
 ├─ Active Tasks: [unknown]
 ├─ Blockers: [unknown]
+├─ Memory Layer: [none / active / unknown]
+│  ├─ Current Override Source: [unknown]
+│  ├─ Durable State Sync: [unknown]
+│  └─ Reusable Knowledge: [unknown]
 ├─ Parallel Threads: [unknown]
 ├─ Lessons Learned: [unknown]
 │  ├─ Server/Training Rules: [unknown]

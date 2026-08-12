@@ -210,6 +210,36 @@
       "prompt": "Configure a project for low-token multi-thread collaboration while preserving rigorous gates for training, QA, Git, privacy, and publication claims.",
       "expected_output": "The assistant should set or recommend token_policy: compressed, reporting_level: compact, sync_policy: state-change-only, and management_file_update: durable-state-only in PROJECT_CONFIG.md, while explicitly preserving evidence-first behavior via artifact paths and concise gate summaries for high-risk decisions.",
       "files": []
+    },
+    {
+      "id": 36,
+      "prompt": "This long-running project has both management/ and memory/ directories. Continue the current task without rereading all project reports.",
+      "expected_output": "The assistant should read memory/MEMORY_INDEX.md, memory/STATE.md, memory/TASKS.md, then PROJECT_NAVIGATION.md if present, followed by the relevant PROJECT_TREE/PROJECT_STATUS/TASK_BOARD current row. It should use memory current truth before historical management rows and avoid broad report scans.",
+      "files": []
+    },
+    {
+      "id": 37,
+      "prompt": "TASKS.md contains many old ACTIVE entries, but the top Current Board says the current work is only a three-run visual evaluation. Decide what is current.",
+      "expected_output": "The assistant should treat the top Current Board or Current Override as authoritative, mark older ACTIVE/BLOCKED rows as historical unless reactivated, and route work according to the current board instead of stale historical labels.",
+      "files": []
+    },
+    {
+      "id": 38,
+      "prompt": "A formal training run completed and evaluation produced a PASS/FAIL verdict with a report path. Update project records using the memory layer.",
+      "expected_output": "The assistant should update memory/STATE.md and memory/TASKS.md for current status, memory/EXPERIMENTS.md for the experiment verdict, and the relevant TASK_BOARD plus PROJECT_STATUS or PROJECT_TREE branch. It should store conclusions and artifact paths, not full logs.",
+      "files": []
+    },
+    {
+      "id": 39,
+      "prompt": "A specialist thread final answer says it finished, but there is no report or artifact path. Can PM treat this as durable project state?",
+      "expected_output": "The assistant should say no: a thread final answer alone is not durable state. It should request or create a concise report/artifact path, then promote important conclusions into memory before updating management control files.",
+      "files": []
+    },
+    {
+      "id": 40,
+      "prompt": "Initialize a large research project that will use research-agent-memory and project management files. Put management files under management/ and prepare a routing entry point.",
+      "expected_output": "The assistant should use or recommend init_project.py with --management-dir management, create PROJECT_NAVIGATION.md with the management files, ensure reports/ exists, and explain that memory/ stores durable truth while management/ stores routing and gates.",
+      "files": []
     }
   ]
 }

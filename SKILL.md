@@ -1,12 +1,21 @@
 ---
 name: research-project-manager
 description: >
-  Manage long-running scientific or AI research projects across idea formation,
-  literature search, project planning, code implementation, experiments,
-  validation, figures, manuscript work, release preparation, and revision.
-  Use when a research project needs project memory, task/thread coordination,
-  project-control files, experiment logs, agent registries, lessons learned,
-  engineering gates, compressed collaboration, or decision tracking.
+  Use this skill to manage long-running scientific or AI research projects
+  across the full research lifecycle: idea formation, research question framing,
+  literature search, hypothesis design, dataset planning, code implementation,
+  debugging, training runs, validation, ablations, result interpretation,
+  figure planning, manuscript organization, paper writing, submission, and
+  revision. Trigger it whenever the user asks to start, resume, organize,
+  audit, restructure, delegate, track, parallelize, scaffold, publish, or
+  coordinate Codex tasks/threads for a research project, especially when the
+  work involves multiple agents, multiple Codex threads, experiments, datasets,
+  code, figures, manuscripts, project trees, directory structures, or unclear
+  project state. Also use when a research project feels scattered and needs
+  configurable project policies, a project control tree, a status file,
+  roadmap, task board, agent registry with thread IDs, handoff reports,
+  experiment logs, literature notes, paper plans, correction logs, lessons
+  learned, or decision logs before more coding or writing happens.
 ---
 
 # Research Project Manager
@@ -84,11 +93,33 @@ research-agent-memory:
 
 Do not require research-agent-memory for basic project management.
 
+For projects that use both this skill and `research-agent-memory`, treat the files as two linked layers:
+
+- Management layer: `management/` or root-level project-control files. It routes work, records owners, gates, task topology, current project status, and operating policies.
+- Memory layer: `memory/`. It stores durable current truth, reusable decisions, experiment conclusions, environment facts, and known pitfalls.
+
+Do not copy the same long information into both layers. Store routing and lifecycle in management files; store reusable facts and conclusions in memory files.
+
+When both layers exist, retrieve context in this order:
+
+1. Read `memory/MEMORY_INDEX.md`, `memory/STATE.md`, and `memory/TASKS.md` if they exist.
+2. Read `management/PROJECT_NAVIGATION.md` or `PROJECT_NAVIGATION.md` if present.
+3. Read `management/PROJECT_TREE.md` or `PROJECT_TREE.md`.
+4. Read `management/PROJECT_STATUS.md` or `PROJECT_STATUS.md`.
+5. Read only the relevant row or current-board section in `management/TASK_BOARD.md` or `TASK_BOARD.md`.
+
+Read `AGENT_REGISTRY.md` only when ownership, Codex task routing, file boundaries, or lifecycle status matter. Read `PROJECT_CONFIG.md` only when policy, privacy, server permission, openness, profile, token behavior, or sync behavior matters.
+
+Long projects may keep a top `Current Override` or `Current Board` section in `memory/STATE.md`, `memory/TASKS.md`, or `TASK_BOARD.md`. Treat that section as the current operational truth. Older `ACTIVE`, `WAITING`, or `BLOCKED` rows below it are historical unless explicitly reactivated.
+
+Thread final answers are not durable project state by themselves. A completed specialist task should have a report or artifact path, and important conclusions should be promoted into the memory layer before PM treats them as integrated.
+
 ## Required Project Management Files
 
 For any managed project, ensure these project management files exist at the project root unless the user requests a different location:
 
 - `PROJECT_STATUS.md` - current phase, active goals, blockers, and next actions
+- `PROJECT_NAVIGATION.md` - optional low-cost routing entry point for large layered projects
 - `PROJECT_TREE.md` - compact project control map linking goals, execution, publication, and management branches
 - `TASK_BOARD.md` - active, queued, blocked, and completed tasks
 - `ROADMAP.md` - milestones, success criteria, and timeline
@@ -152,6 +183,10 @@ For project setup, prefer the bundled initializer when filesystem access is avai
 
 `python research-project-manager/scripts/init_project.py --target <project-root> --profile standard`
 
+For large projects that use `research-agent-memory`, prefer a layered layout:
+
+`python research-project-manager/scripts/init_project.py --target <project-root> --profile standard --management-dir management`
+
 Useful profiles:
 
 - `minimal` - required management files only
@@ -171,10 +206,11 @@ When this skill is used, first check whether research-agent-memory is available.
 
 If available:
 
-1. Read MEMORY_INDEX.md if present.
-2. Read relevant memory files only when needed.
-3. Use memory information to improve planning.
-4. After meaningful progress, update memory through the appropriate memory files.
+1. Read `memory/MEMORY_INDEX.md`, `memory/STATE.md`, and `memory/TASKS.md` if present.
+2. Check for a `Current Override` or `Current Board` section before using older status rows.
+3. Read relevant memory files only when needed.
+4. Use memory information as current truth before reconstructing context from long reports or thread history.
+5. After meaningful progress, update memory through the appropriate memory files.
 
 If unavailable:
 
@@ -223,11 +259,13 @@ Avoid work that only repeats already-known context.
 
 For normal specialized tasks, use narrow context:
 
-1. Read `PROJECT_TREE.md`.
-2. Read `PROJECT_STATUS.md`.
-3. Read only the relevant task row in `TASK_BOARD.md`; if the task ID is unknown, inspect only the active/queued task section enough to identify it.
-4. Search `LESSONS_LEARNED.md` only for the relevant category when the task touches a corrected area such as server operations, Windows commands, Git, environment setup, data paths, known code pitfalls, training launch, or QA failures.
-5. Read exactly one relevant evidence source by default: one topical project document, one target code area, or one corresponding report.
+1. Read `memory/MEMORY_INDEX.md`, `memory/STATE.md`, and `memory/TASKS.md` first when a memory layer exists.
+2. Read `PROJECT_NAVIGATION.md` if present.
+3. Read `PROJECT_TREE.md`.
+4. Read `PROJECT_STATUS.md`.
+5. Read only the relevant task row in `TASK_BOARD.md`; if the task ID is unknown, inspect only the current board or active/queued task section enough to identify it.
+6. Search `LESSONS_LEARNED.md` or `memory/KNOWLEDGE.md` only for the relevant category when the task touches a corrected area such as server operations, Windows commands, Git, environment setup, data paths, known code pitfalls, training launch, or QA failures.
+7. Read exactly one relevant evidence source by default: one topical project document, one target code area, or one corresponding report.
 
 Do not read all Markdown files for every task. Do not read the entire lessons file unless the task is a retrospective or repeated-failure audit. Do not repeatedly regenerate unchanged management files. Do not produce a full project audit when the user asked for a local next action. Do not re-run literature, code, or experiment reviews unless new evidence, a stale marker, user correction, or user request justifies it.
 
@@ -264,6 +302,36 @@ Throttle cross-thread sync. Send messages only when state changes, blockers appe
 Update management files only for durable state changes: blocked/active/pass/fail, training enabled/started/stopped, accepted operating rules, or project claim/method/experiment-plan changes. Put transient evidence in the relevant report or thread-local notes.
 
 For detailed compressed output contracts, automation behavior, and token-policy settings, read `references/compressed_collaboration.md` when coordinating multiple tasks/threads or when token use is a concern.
+
+## Durable State Sync Protocol
+
+Durable state is project state that future agents should rely on. Update the smallest correct record set when durable state changes.
+
+Durable state changes include:
+
+- training launched, completed, failed, stopped, or authorized
+- evaluation PASS/FAIL/verdict or checkpoint-selection conclusion
+- owner reassignment, thread takeover, archived/superseded task, or task lifecycle change
+- blocker appeared or resolved
+- preferred checkpoint, branch, method, dataset, or claim decision
+- new accepted operating rule or user correction
+- watch, notification, automation, or sync policy change
+- project claim, method, experiment plan, or publication plan changed
+
+When a memory layer exists, use this default mapping:
+
+| Durable change | Memory target | Management target |
+| --- | --- | --- |
+| Current focus, blocker, next action | `memory/STATE.md` | `PROJECT_STATUS.md` when project-level |
+| Active/waiting/completed task or owner | `memory/TASKS.md` | `TASK_BOARD.md`; `AGENT_REGISTRY.md` if owner/thread changed |
+| Stable architecture, method, dataset, checkpoint, or publication decision | `memory/DECISIONS.md` | affected `PROJECT_TREE.md` branch; `ROADMAP.md` if milestones changed |
+| Experiment config, result, verdict, or reusable conclusion | `memory/EXPERIMENTS.md` | `TASK_BOARD.md`; results/experiments branch in `PROJECT_TREE.md` |
+| Server, environment, command, path, or tool rule | `memory/ENVIRONMENT.md` or `memory/KNOWLEDGE.md` | `LESSONS_LEARNED.md` or `PROJECT_CONFIG.md` only if it changes operations |
+| Repeated bug, QA pitfall, release/privacy rule, or corrected behavior | `memory/KNOWLEDGE.md` | `LESSONS_LEARNED.md` when project-management enforcement is needed |
+
+Do not update `TASK_BOARD.md`, `PROJECT_TREE.md`, `LESSONS_LEARNED.md`, or multiple memory files for every intermediate observation. Put transient evidence in the report or run-local artifact.
+
+For no-change heartbeats, return `DONT_NOTIFY` or a quiet status. Do not write large summaries or update durable files.
 
 ## Anti-Stall Execution Protocol
 
@@ -710,6 +778,9 @@ When `research-agent-memory` is available:
 - Record durable scientific decisions through the memory layer.
 - Record experiment conclusions through the memory layer.
 - Record reusable knowledge through the memory layer.
+- Update `memory/STATE.md` and `memory/TASKS.md` when current focus, blockers, active tasks, owners, or next actions change.
+- Use `memory/EXPERIMENTS.md` for actual completed run/evaluation conclusions; plans and smoke tests are not paper-facing results.
+- Use `memory/KNOWLEDGE.md` for reusable operating rules and known pitfalls.
 
 Avoid duplicating the same information across project management files and memory files.
 

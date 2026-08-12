@@ -13,6 +13,7 @@ TEMPLATE_DIR = SKILL_ROOT / "templates"
 
 REQUIRED_FILES = [
     "PROJECT_CONFIG.md",
+    "PROJECT_NAVIGATION.md",
     "PROJECT_TREE.md",
     "PROJECT_STATUS.md",
     "TASK_BOARD.md",
@@ -142,6 +143,15 @@ def parse_args() -> argparse.Namespace:
         help="Project directory to initialize.",
     )
     parser.add_argument(
+        "--management-dir",
+        default=".",
+        help=(
+            "Directory under the project root for management files. "
+            "Use 'management' for layered projects that also use a memory/ directory. "
+            "Default: project root."
+        ),
+    )
+    parser.add_argument(
         "--profile",
         choices=sorted(PROFILE_FILES.keys()),
         default="standard",
@@ -178,6 +188,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     target_dir = Path(args.target).expanduser().resolve()
+    management_dir = (target_dir / args.management_dir).resolve()
 
     files = list(REQUIRED_FILES)
     files.extend(PROFILE_FILES[args.profile])
@@ -199,7 +210,7 @@ def main() -> int:
 
     if args.dry_run:
         for name in unique_files:
-            target = target_dir / name
+            target = management_dir / name
             action = "overwrite" if target.exists() and args.overwrite else "create"
             if target.exists() and not args.overwrite:
                 action = "skip"
@@ -209,11 +220,12 @@ def main() -> int:
         return 0
 
     target_dir.mkdir(parents=True, exist_ok=True)
+    management_dir.mkdir(parents=True, exist_ok=True)
     for directory in directories:
         (target_dir / directory).mkdir(exist_ok=True)
 
     for name in unique_files:
-        print(copy_template(name, target_dir, args.overwrite))
+        print(copy_template(name, management_dir, args.overwrite))
 
     for directory in directories:
         print(f"ensured {directory}/")

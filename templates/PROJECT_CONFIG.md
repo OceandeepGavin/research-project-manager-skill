@@ -82,6 +82,14 @@ Profile notes:
 
 -
 
+Project record layout:
+
+- Flat root files
+- Layered `management/` + `memory/`
+- Custom:
+
+If using layered layout, `management/` stores control/routing/gates and `memory/` stores durable project truth. Do not duplicate long reports across both layers.
+
 Default profile behavior:
 
 | Profile | Use when | Thread orchestration | Context policy | Task creation | Sync behavior |
@@ -106,6 +114,8 @@ Profile overrides:
 | Reporting level | compact | compact / standard / full |
 | Sync policy | state-change-only | state-change-only / milestone / verbose |
 | Management file update | durable-state-only | durable-state-only / standard / every-event |
+| Memory layer | optional | none / research-agent-memory / custom |
+| Current override sections | enabled for long projects | enabled / disabled |
 
 Low-token collaboration defaults:
 
@@ -117,6 +127,8 @@ management_file_update: durable-state-only
 ```
 
 These settings reduce repeated narration, not rigor. High-risk training, data, Git, privacy, QA, and publication decisions still require evidence-first work, preferably through report paths and concise gate summaries.
+
+Durable state changes should update the smallest correct record set. If `memory/` exists, update `memory/STATE.md` and `memory/TASKS.md` for current truth, `memory/DECISIONS.md` for stable choices, `memory/EXPERIMENTS.md` for real results, and `memory/KNOWLEDGE.md` for reusable corrections.
 
 Documentation level:
 

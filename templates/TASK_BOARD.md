@@ -2,6 +2,22 @@
 
 Last updated:
 
+## Current Board Override
+
+Use this section for long projects with many historical task rows. Read this section first.
+
+Older rows below are retained as history and must not override this current board unless explicitly reactivated.
+
+| ID | Current Focus | Owner/Role | Current State | Acceptance Criteria | Next |
+| --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |
+
+## Durable State Update Rule
+
+Update this board only when durable task state changes: launched, completed, failed, blocked, unblocked, owner changed, QA PASS/FAIL, training authorized/stopped, evaluation verdict, or accepted decision. Transient evidence belongs in reports or run-local artifacts.
+
+If using `research-agent-memory`, also update `memory/TASKS.md` for current task truth and `memory/STATE.md` when the project focus/blocker changes.
+
 ## Active
 
 | ID | Task | Owner/Role | Thread ID | State/Gate | Files | Due/Target | Acceptance Criteria | Report |

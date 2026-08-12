@@ -18,6 +18,8 @@ Last updated:
 - Routine cross-thread updates should use compressed output contracts and artifact paths; full reports are reserved for handoff, QA PASS/FAIL, blockers, training authorization, completed experiments, or decision changes.
 - Do not broadcast the same long update to every role. Notify only the next necessary owner unless durable project state changed.
 - Every completed task should produce a report under `reports/`.
+- A specialist thread final answer alone is not a durable handoff. The result must be written to a report/artifact path and promoted into project memory when it changes future work.
+- If a memory layer exists, current state changes should update `memory/STATE.md` and `memory/TASKS.md`; durable experiment conclusions should update `memory/EXPERIMENTS.md`; reusable pitfalls should update `memory/KNOWLEDGE.md`.
 - Escalate unclear scientific goals before implementation.
 
 ## Roles
@@ -66,6 +68,16 @@ Use these for routine updates. Full reports are still required for formal handof
 | Task ID | Role | Owner | Scope | Files | Report |
 | --- | --- | --- | --- | --- | --- |
 |  |  |  |  |  |  |
+
+## Durable Handoff Checklist
+
+| Item | Required? | Evidence |
+| --- | --- | --- |
+| Report or artifact path exists | Yes |  |
+| Current state promoted to memory when applicable | Yes if `memory/` exists |  |
+| Task board row updated for durable state change | Yes |  |
+| Project tree/status branch updated only if project-level state changed | Conditional |  |
+| Thread final answer used only as fresh unresolved context | Yes |  |
 
 ## Codex Task Registry
 

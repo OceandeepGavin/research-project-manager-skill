@@ -4,11 +4,11 @@ Productized Codex skill for coordinating long-running scientific and AI research
 
 It helps preserve project memory, structure project-control files, coordinate specialist Codex tasks, track experiments and decisions, and keep research goals connected to engineering, analysis, figures, and manuscript work.
 
-## Beta
+## Release
 
-Current beta version: `0.1.0-beta.8`
+Current stable version: `0.1.0`
 
-This release is intended for beta testers. Expect the workflow, templates, and orchestration guidance to evolve based on real project use.
+This is the first stable public release after the beta series. The skill is intended for real research project coordination while remaining conservative about privacy, release posture, training gates, and durable project state.
 
 ## Install
 
@@ -32,23 +32,22 @@ The skill will be available on the next Codex turn after installation.
 - `references/` - thread orchestration and project-structure guidance
 - `scripts/init_project.py` - helper for initializing project-control files
 - `templates/` - reusable project memory, planning, experiment, and reporting files
-- `evals/` - beta evaluation prompts and expected behaviors
+- `evals/` - evaluation prompts and expected behaviors
 
 ## Versioning
 
-This repository uses semantic versioning with prerelease beta tags:
+This repository uses semantic versioning:
 
-- `v0.1.0-beta.1`, `v0.1.0-beta.2`, `v0.1.0-beta.3`, `v0.1.0-beta.4`, `v0.1.0-beta.5`, ...
-- `v0.1.0-beta.8` fixes Skills CLI install compatibility.
-- `v0.1.0` once the beta stabilizes
+- `v0.1.0` is the first stable public release.
+- Earlier prereleases used `v0.1.0-beta.x`.
 
-Keep the version in `research-project-manager/VERSION`, update `CHANGELOG.md`, commit, tag, and publish a GitHub Release for each beta.
+Keep the version in `VERSION`, update `CHANGELOG.md`, commit, tag, and publish a GitHub Release for each public version.
 
-## Beta Feedback
+## Feedback
 
-Please open a GitHub issue using the `Beta feedback` or `Install problem` template.
+Please open a GitHub issue using the feedback or install-problem template.
 
-Useful beta feedback includes:
+Useful feedback includes:
 
 - where the skill triggers too often or not often enough
 - which project files feel useful versus noisy
