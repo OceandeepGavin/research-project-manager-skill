@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.1 - 2026-08-31
+
+Controller drift repair patch.
+
+- Add Controller Drift Repair Protocol for long-running projects whose
+  navigation, bootstrap, config, task board, or project tree revives stale plans
+  despite newer current guards.
+- Require PM to stop new delegation, identify the newest explicit instruction
+  and top current guard, patch only the smallest stale entry points, and mark
+  older conflicting boards as historical unless reactivated.
+- Add the same guard to `templates/PROJECT_NAVIGATION.md`.
+- Add eval coverage for stale-control conflict repair.
+- Preserve non-interrupting sync: active specialist tasks should not be woken
+  for non-urgent controller repair messages.
+
 ## 0.1.0 - 2026-08-12
 
 First stable public release.

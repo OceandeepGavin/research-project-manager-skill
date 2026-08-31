@@ -53,6 +53,18 @@ For long projects, `STATE.md` and `TASKS.md` may contain a top `Current Override
 - Treat older active/blocked rows below it as historical unless explicitly reactivated.
 - Do not let old `ACTIVE`, `WAITING`, or `BLOCKED` labels override the current board.
 
+## Controller Drift Repair
+
+If this navigation file, the project bootstrap, `PROJECT_CONFIG.md`,
+`PROJECT_STATUS.md`, `TASK_BOARD.md`, `PROJECT_TREE.md`, or memory current
+sections disagree:
+
+1. Use the newest explicit user instruction and newest top current guard.
+2. Patch the smallest stale entry points before delegating more work.
+3. Mark older conflicting boards as historical unless explicitly reactivated.
+4. Record the repair as a concise report and reusable lesson.
+5. Do not interrupt active specialist tasks for non-urgent sync.
+
 ## Durable State Updates
 
 When durable state changes, update the minimum correct records:

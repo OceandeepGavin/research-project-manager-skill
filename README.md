@@ -6,9 +6,9 @@ It helps preserve project memory, structure project-control files, coordinate sp
 
 ## Release
 
-Current stable version: `0.1.0`
+Current stable version: `0.1.1`
 
-This is the first stable public release after the beta series. The skill is intended for real research project coordination while remaining conservative about privacy, release posture, training gates, and durable project state.
+This patch release adds controller-drift repair for long projects whose local navigation, bootstrap, config, task board, or project tree can revive stale plans after newer current guards are written.
 
 ## Install
 
@@ -38,6 +38,7 @@ The skill will be available on the next Codex turn after installation.
 
 This repository uses semantic versioning:
 
+- `v0.1.1` is the current stable patch release.
 - `v0.1.0` is the first stable public release.
 - Earlier prereleases used `v0.1.0-beta.x`.
 

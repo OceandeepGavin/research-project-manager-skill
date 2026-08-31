@@ -333,6 +333,46 @@ Do not update `TASK_BOARD.md`, `PROJECT_TREE.md`, `LESSONS_LEARNED.md`, or multi
 
 For no-change heartbeats, return `DONT_NOTIFY` or a quiet status. Do not write large summaries or update durable files.
 
+## Controller Drift Repair Protocol
+
+Use this when a long-running project has a current guard or memory override, but
+older bootstrap, navigation, config, task-board, registry, or project-tree
+entries still point to superseded work.
+
+Symptoms:
+
+- the user repeatedly corrects the project controller for reviving old plans
+- `PROJECT_NAVIGATION.md`, `PROJECT_CONFIG.md`, or a bootstrap file has an older
+  read order than the current memory/control protocol
+- a top current guard says one P0 path is active, but older `Current Board`,
+  `Active`, `Blocked`, or dated override sections imply another path
+- execution tasks receive standby/preparation work while waiting for hard gates
+- the controller asks the user to restate facts already written in the newest
+  guard
+
+Response:
+
+1. Stop new delegation until the control entry points are repaired.
+2. Read the minimum conflict set: memory index/state/tasks, navigation,
+   project status, task board, config/bootstrap, and registry only if ownership
+   matters.
+3. Identify the newest explicit user instruction and newest top `Active Guard`,
+   `Current Override`, or `Current Board`.
+4. Patch the smallest stale entry points first, usually:
+   `PROJECT_NAVIGATION.md`, the bootstrap/read-order file,
+   `PROJECT_CONFIG.md`, `PROJECT_STATUS.md`, `TASK_BOARD.md`, the affected
+   `PROJECT_TREE.md` branch, and a concise reusable lesson in
+   `memory/KNOWLEDGE.md` or `LESSONS_LEARNED.md`.
+5. Mark older conflicting plans as historical unless explicitly reactivated.
+6. Add or update one concise report path documenting the control repair.
+7. Do not message active specialist tasks for non-urgent sync; let them pick up
+   the repaired control files on their next read.
+
+Do not solve controller drift by creating another permanent project-control
+thread, rewriting all project Markdown, re-summarizing full history, or asking
+the user to manually reconcile stale boards. The project manager owns this
+repair.
+
 ## Anti-Stall Execution Protocol
 
 Use this protocol when a research project slows down because agents are over-checking, repeatedly handing off, waiting for unrelated runs, rereading context, or fighting unreliable remote artifact transfer.

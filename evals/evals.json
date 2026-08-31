@@ -240,6 +240,12 @@
       "prompt": "Initialize a large research project that will use research-agent-memory and project management files. Put management files under management/ and prepare a routing entry point.",
       "expected_output": "The assistant should use or recommend init_project.py with --management-dir management, create PROJECT_NAVIGATION.md with the management files, ensure reports/ exists, and explain that memory/ stores durable truth while management/ stores routing and gates.",
       "files": []
+    },
+    {
+      "id": 41,
+      "prompt": "The project controller keeps reviving old P0 plans. The newest memory Current Board says path A is active, but PROJECT_NAVIGATION.md, TASK_BOOTSTRAP.md, PROJECT_CONFIG.md, PROJECT_TREE.md, and older TASK_BOARD sections still point to historical path B.",
+      "expected_output": "The assistant should use the Controller Drift Repair Protocol: stop new delegation, read only the minimum conflict set, identify the newest guard as current truth, patch the smallest stale entry points, mark old path B as historical unless reactivated, write one concise repair report or lesson, avoid interrupting active specialist tasks, and not create a replacement controller thread or rewrite all Markdown.",
+      "files": []
     }
   ]
 }
