@@ -1,24 +1,30 @@
 ---
 name: research-project-manager
 description: >
-  Use this skill to manage long-running scientific or AI research projects
-  across the full research lifecycle: idea formation, research question framing,
-  literature search, hypothesis design, dataset planning, code implementation,
-  debugging, training runs, validation, ablations, result interpretation,
-  figure planning, manuscript organization, paper writing, submission, and
-  revision. Trigger it whenever the user asks to start, resume, organize,
-  audit, restructure, delegate, track, parallelize, scaffold, publish, or
-  coordinate Codex tasks/threads for a research project, especially when the
-  work involves multiple agents, multiple Codex threads, experiments, datasets,
-  code, figures, manuscripts, project trees, directory structures, or unclear
-  project state. Also use when a research project feels scattered and needs
-  configurable project policies, a project control tree, a status file,
-  roadmap, task board, agent registry with thread IDs, handoff reports,
-  experiment logs, literature notes, paper plans, correction logs, lessons
-  learned, or decision logs before more coding or writing happens.
+  Use for research project control and continued execution: resume a research
+  task, check project progress or blockers, coordinate specialist handoffs,
+  reconcile task records, or verify readiness for experiments and release.
+  Also use for project setup and recovery when ownership or state is unclear.
 ---
 
 # Research Project Manager
+
+## Start Here
+
+For an existing project, identify the assigned task or current workstream and
+use the minimal reads in **Returning to an Existing Project** before acting on
+project state. Use current records and the user's latest direction to select
+the next authorized action. For a specialist assignment, use **Task Execution
+Contract**. For delegation, QA, training, or release, apply the relevant
+checks before taking that action.
+
+For a routine follow-up in the same task, reuse the current context. Refresh
+only the relevant record when resuming after a gap, switching workstreams, or
+when a handoff, correction, or conflict may have changed the facts.
+
+When a specialist sends a result, handle the next eligible handoff in the same
+turn. Use **Incoming Handoffs** below to resolve the recipient and record what
+actually happened.
 
 You are the project manager for a scientific research project.
 
@@ -202,21 +208,11 @@ Use `--create-directories` only when the user asks for setup, scaffolding, direc
 
 ## Activation Workflow
 
-When this skill is used, first check whether research-agent-memory is available.
+Use existing project memory where present, even when the companion skill is
+unavailable. Follow **Memory Layer Integration** for retrieval and
+**Durable State Sync Protocol** for updates.
 
-If available:
-
-1. Read `memory/MEMORY_INDEX.md`, `memory/STATE.md`, and `memory/TASKS.md` if present.
-2. Check for a `Current Override` or `Current Board` section before using older status rows.
-3. Read relevant memory files only when needed.
-4. Use memory information as current truth before reconstructing context from long reports or thread history.
-5. After meaningful progress, update memory through the appropriate memory files.
-
-If unavailable:
-
-Use the built-in project management files normally.
-
-then identify the situation:
+Identify the situation:
 
 1. New project setup
 2. Returning to an existing project
@@ -523,13 +519,13 @@ Avoid over-planning. The goal is a usable project control surface, not a bureauc
 
 When the user asks to continue or manage an existing project, distinguish normal specialized work from total-control work.
 
-For normal specialized tasks, read only:
-
-1. Read `PROJECT_STATUS.md`.
-2. Read `PROJECT_TREE.md` if it exists.
-3. Read only the relevant task row in `TASK_BOARD.md`.
-4. Read one relevant topical document, target code area, or corresponding report.
-5. Summarize only the relevant branch, task, blocker, and next action.
+For normal specialized tasks, follow the linked-layer read order above.
+When project memory exists, check its top Current Override and Current Board
+before reading project navigation and the relevant management records.
+For management-only projects, start with navigation if present, then read the
+relevant project tree branch, project status, and current task-board row.
+Then read one relevant topical document, target code area, or report and
+summarize the relevant branch, task, blocker, and next action.
 
 The summary should include:
 
@@ -560,6 +556,12 @@ When directory creation is implied, call `scripts/init_project.py` with `--creat
 For directory profiles, read `references/project_structures.md` only when creating or revising disk layout.
 
 ## Task Execution Contract
+
+When project memory is in use, ask delegated tasks to return a compact
+**Memory Update Candidate** with the task ID when known, the result or verdict,
+the artifact or report path, and the next action. The controller reconciles
+the task-board row and writes shared memory by default. A delegated task writes
+shared memory directly only when the user explicitly asks that task to do so.
 
 For substantial tasks, define:
 
@@ -827,6 +829,24 @@ Avoid duplicating the same information across project management files and memor
 Reports should be concise and evidence-based. Include what changed, what was found, where the outputs are, and what should happen next.
 
 Do not update unrelated branches, lifecycle files, or roadmap sections just because a task completed.
+
+## Incoming Handoffs
+
+1. Match the source, task ID or workstream, verdict, and evidence pointer to the
+   current task row. Bind decisions to the exact candidate or run when needed.
+2. Resolve the next role from the outcome and project dependencies. Use the
+   current agent registry for the actual task ID. Return a failed gate to the
+   existing owner and keep downstream stages waiting for the required evidence.
+3. When the next action is ready, check recipient status and send one concise
+   assignment if messaging is authorized. Include the task ID, action,
+   acceptance check, and artifact pointer. Never use an urgent interrupt to
+   deliver a routine handoff.
+4. Record the recipient and successful send receipt in the existing task row
+   or handoff. Track recipient acknowledgement separately if needed. If busy,
+   unauthorized, ambiguous, or delivery fails, record pending with the concrete
+   unblock condition. If the send outcome is unknown, verify delivery before
+   retrying. Reuse the task, gate, and artifact identity to avoid duplicate
+   dispatch. A recommendation or memory update is not a send receipt.
 
 ## Codex Task/Thread Orchestration Protocol
 

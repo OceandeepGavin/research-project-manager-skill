@@ -6,9 +6,9 @@ It helps preserve project memory, structure project-control files, coordinate sp
 
 ## Release
 
-Current stable version: `0.1.1`
+Current stable version: `0.2.0`
 
-This patch release adds controller-drift repair for long projects whose local navigation, bootstrap, config, task board, or project tree can revive stale plans after newer current guards are written.
+This release improves project resumption and specialist handoffs. It reads current project records before acting, routes completed work to the next eligible owner, and records actual dispatch results.
 
 ## Install
 
@@ -38,7 +38,8 @@ The skill will be available on the next Codex turn after installation.
 
 This repository uses semantic versioning:
 
-- `v0.1.1` is the current stable patch release.
+- `v0.2.0` is the current stable release.
+- `v0.1.1` added controller-drift repair.
 - `v0.1.0` is the first stable public release.
 - Earlier prereleases used `v0.1.0-beta.x`.
 

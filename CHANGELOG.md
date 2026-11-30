@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 - 2026-11-30
+
+- Narrow the skill description to research project control and continued execution.
+- Add a concise startup path for existing projects, including current state and relevant task records.
+- Add an incoming-handoff procedure that verifies evidence, resolves the next owner, and records actual dispatch or a pending condition.
+- Align delegated task memory updates with source task IDs, artifact identities, and confirmed handoff status.
+
 ## 0.1.1 - 2026-08-31
 
 Controller drift repair patch.
